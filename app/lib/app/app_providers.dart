@@ -323,7 +323,9 @@ class AppProviders {
       logger: logger,
       url: flagsUrl,
     );
-    final FlagsProvider flags = FlagsProvider(flags: overrides.flagsSource ?? flagService);
+    final FlagsProvider flags = FlagsProvider(
+      flags: overrides.flagsSource ?? flagService,
+    );
 
     final PurchaseContract purchase =
         overrides.purchase ??

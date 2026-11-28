@@ -32,7 +32,9 @@ Future<void> end(WidgetTester tester) async {
 void main() {
   const Size tall = Size(400, 4000);
 
-  testWidgets('hub: four cards and all ten articles', (WidgetTester tester) async {
+  testWidgets('hub: four cards and all ten articles', (
+    WidgetTester tester,
+  ) async {
     final ScreenHarness h = await ScreenHarness.boot(tester);
     await pumpApp(
       tester,
@@ -81,7 +83,10 @@ void main() {
     await settle(tester, milliseconds: 500);
 
     expect(find.text('Some help is switched off for now.'), findsOneWidget);
-    expect(find.text('Reach your cameras from anywhere, step by step.'), findsNothing);
+    expect(
+      find.text('Reach your cameras from anywhere, step by step.'),
+      findsNothing,
+    );
     expect(find.text('Check this phone, a name or a port.'), findsNothing);
     expect(find.text('Set up a camera on your home network.'), findsWidgets);
   });
@@ -179,7 +184,10 @@ void main() {
       providers: h.app,
     );
     await settle(tester, milliseconds: 500);
-    expect(find.text('Add a camera first so Help can test it.'), findsOneWidget);
+    expect(
+      find.text('Add a camera first so Help can test it.'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Add camera'));
     expect(calls.add, 1);
   });
@@ -198,7 +206,10 @@ void main() {
       size: tall,
     );
     await settle(tester, milliseconds: 500);
-    expect(find.text('Choose a way to reach your cameras'.toUpperCase()), findsOneWidget);
+    expect(
+      find.text('Choose a way to reach your cameras'.toUpperCase()),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('VPN'));
     await settle(tester, milliseconds: 500);
@@ -248,7 +259,10 @@ void main() {
     await tester.ensureVisible(find.text('Test this step'));
     await tester.tap(find.text('Test this step'));
     await settle(tester, milliseconds: 400);
-    expect(find.textContaining('Enter a port from 1 to 65535.'), findsOneWidget);
+    expect(
+      find.textContaining('Enter a port from 1 to 65535.'),
+      findsOneWidget,
+    );
     await end(tester);
   });
 
@@ -340,29 +354,33 @@ void main() {
     expect(h.networkChecks.calls, <String>['local', 'public']);
   });
 
-  testWidgets('diagnostics: a shared address says port forwarding cannot work', (
-    WidgetTester tester,
-  ) async {
-    final ScreenHarness h = await ScreenHarness.boot(tester);
-    h.networkChecks.outcomes[DiagnosticCheck.publicAddress] = const CheckOutcome(
-      check: DiagnosticCheck.publicAddress,
-      status: CheckStatus.passed,
-      detail: '100.64.3.2',
-    );
-    await pumpApp(
-      tester,
-      const NetworkDiagnosticsScreen(),
-      providers: h.app,
-      size: tall,
-    );
-    await settle(tester, milliseconds: 500);
-    await tester.tap(find.text('Run').last);
-    await settle(tester, milliseconds: 400);
-    expect(
-      find.text('This address is shared by your provider (CGNAT). Port forwarding cannot work.'),
-      findsOneWidget,
-    );
-  });
+  testWidgets(
+    'diagnostics: a shared address says port forwarding cannot work',
+    (WidgetTester tester) async {
+      final ScreenHarness h = await ScreenHarness.boot(tester);
+      h.networkChecks.outcomes[DiagnosticCheck.publicAddress] =
+          const CheckOutcome(
+            check: DiagnosticCheck.publicAddress,
+            status: CheckStatus.passed,
+            detail: '100.64.3.2',
+          );
+      await pumpApp(
+        tester,
+        const NetworkDiagnosticsScreen(),
+        providers: h.app,
+        size: tall,
+      );
+      await settle(tester, milliseconds: 500);
+      await tester.tap(find.text('Run').last);
+      await settle(tester, milliseconds: 400);
+      expect(
+        find.text(
+          'This address is shared by your provider (CGNAT). Port forwarding cannot work.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('diagnostics: host checks need a host; then they run', (
     WidgetTester tester,
@@ -410,7 +428,10 @@ void main() {
     await settle(tester, milliseconds: 500);
     await tester.tap(find.text('Run').first);
     await settle(tester, milliseconds: 300);
-    expect(find.textContaining("Failed: Can't reach the camera"), findsOneWidget);
+    expect(
+      find.textContaining("Failed: Can't reach the camera"),
+      findsOneWidget,
+    );
   });
 
   testWidgets('diagnostics: switched off by the kill switch', (
