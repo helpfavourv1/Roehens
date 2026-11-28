@@ -145,3 +145,11 @@ At the end of every batch: append a `DECISIONS.md` section (what changed from th
 - **Next: batches PH1 to PH4 (Help), then P6A (app shell).** P6A must: set `AppProviders.create(appVersion:, buildNumber:)` from package info (add `package_info_plus`), put `AppScope` and `AppTokens` above the navigator, route add/find/edit/Settings/Help, run the first-launch order (onboarding, local network explanation where `LocalNetworkRationaleScreen.isNeeded`, ATT, consent, ad init), call `MediaKit.ensureInitialized()`, and show `FatalErrorScreen` from the global error handler. Settings is `SettingsScreen(onOpenHelp: ...)`.
 - Privacy, Terms and website Support rows go into Settings in P7C once the owner supplies URLs.
 - Open owner request still not built: drag to reorder in the layout sheet (see above).
+
+
+## Update after batches PH1 to PH4 (Help)
+
+- **Help is done and green** (1,081 tests): models, catalog, troubleshooter, diagnostics, provider, content, six widgets in `lib/widgets/help/`, five screens in `lib/screens/help/`. See `DECISIONS.md` "Help section".
+- **Next: P6A (app shell).** Wire Help in with `openHelp(context, HelpActions(onAddCamera: ..., onFindCameras: ...))` and pass `SettingsScreen(onOpenHelp: ...)`. The onboarding last page should also offer Help (spec D10) once the shell exists; the troubleshooter pill on a failed camera test is `openCameraEdit(onOpenTroubleshooter: () => openTroubleshooter(context, actions))`.
+- **Disclosure still to write (P7D):** the public-address lookup (service `api.ipify.org`) in the privacy policy, Play data safety and Apple privacy label.
+- **Translation (P6B-P6G):** `help_<tag>.json` for 23 languages; the catalog test shows exactly which keys each file needs. Keep technical values (ports, protocol names, router menu names) as written.
