@@ -133,7 +133,7 @@ class _NetworkDiagnosticsScreenState extends State<NetworkDiagnosticsScreen> {
                       const SizedBox(height: AppSpacing.md),
                       _lan(context, l10n, report),
                       const SizedBox(height: AppSpacing.md),
-                      _host_(context, l10n, report),
+                      _hostCard(context, l10n, report),
                       const SizedBox(height: AppSpacing.md),
                       _hostPort(context, l10n, report),
                       const SizedBox(height: AppSpacing.md),
@@ -334,7 +334,7 @@ class _NetworkDiagnosticsScreenState extends State<NetworkDiagnosticsScreen> {
     );
   }
 
-  Widget _host_(
+  Widget _hostCard(
     BuildContext context,
     AppLocalizations l10n,
     DiagnosticsReport r,

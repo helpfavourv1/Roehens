@@ -10,6 +10,7 @@ import 'package:roehens/core/contracts/clock_contract.dart';
 import 'package:roehens/core/contracts/consent_contract.dart';
 import 'package:roehens/core/contracts/discovery_contract.dart';
 import 'package:roehens/core/contracts/file_transfer_contract.dart';
+import 'package:roehens/core/contracts/flags_contract.dart';
 import 'package:roehens/core/contracts/link_contract.dart';
 import 'package:roehens/platform/system/link_service.dart';
 import 'package:roehens/core/constants/app_constants.dart';
@@ -113,6 +114,7 @@ class AppOverrides {
     this.links,
     this.networkChecks,
     this.helpLoader,
+    this.flagsSource,
   });
 
   final KeyValueStore? keyValueStore;
@@ -133,6 +135,9 @@ class AppOverrides {
   final LinkContract? links;
   final NetworkDiagnosticsContract? networkChecks;
   final HelpAssetLoader? helpLoader;
+
+  /// Replaces what the flags provider reads (the real service still fetches).
+  final FlagsContract? flagsSource;
 }
 
 /// The composition root: every real service is built here with plain
@@ -318,7 +323,7 @@ class AppProviders {
       logger: logger,
       url: flagsUrl,
     );
-    final FlagsProvider flags = FlagsProvider(flags: flagService);
+    final FlagsProvider flags = FlagsProvider(flags: overrides.flagsSource ?? flagService);
 
     final PurchaseContract purchase =
         overrides.purchase ??

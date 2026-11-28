@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/core/contracts/permission_contract.dart';
@@ -25,6 +27,8 @@ class ScreenHarness {
     this.purchase,
     this.permissionFake,
     this.links,
+    this.networkChecks,
+    this.flagsSource,
   );
 
   final AppProviders app;
@@ -39,6 +43,8 @@ class ScreenHarness {
   final FakePurchase purchase;
   final FakePermission permissionFake;
   final FakeLinks links;
+  final FakeNetworkChecks networkChecks;
+  final FakeFlags flagsSource;
 
   static Future<ScreenHarness> boot(
     WidgetTester tester, {
@@ -59,6 +65,8 @@ class ScreenHarness {
       afterRequest: afterRequest,
     );
     final FakeLinks links = FakeLinks();
+    final FakeNetworkChecks networkChecks = FakeNetworkChecks();
+    final FakeFlags flagsSource = FakeFlags();
     for (final Camera c in cameras) {
       storage.cameras[c.id] = c;
     }
@@ -76,6 +84,9 @@ class ScreenHarness {
           discovery: discovery,
           fileTransfer: files,
           links: links,
+          networkChecks: networkChecks,
+          flagsSource: flagsSource,
+          helpLoader: (String path) async => File(path).readAsStringSync(),
           connectionTester: ConnectionTester(probes: probes),
           clock: FakeClock(),
           videoBuilder: fakeVideoView,
@@ -103,6 +114,8 @@ class ScreenHarness {
       purchase,
       permissionFake,
       links,
+      networkChecks,
+      flagsSource,
     );
   }
 }
