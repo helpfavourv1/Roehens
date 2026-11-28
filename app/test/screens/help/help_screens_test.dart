@@ -278,7 +278,7 @@ void main() {
     );
     await settle(tester, milliseconds: 500);
     expect(find.textContaining('same Wi-Fi as the camera'), findsOneWidget);
-    expect(find.text('Back'), findsNWidgets(1)); // the nav bar only
+    expect(find.text('Back'), findsNothing); // nothing to go back to yet
 
     await tester.tap(find.text('No, it does not play at home'));
     await settle(tester, milliseconds: 400);
@@ -309,7 +309,7 @@ void main() {
     await settle(tester, milliseconds: 400);
     expect(find.textContaining('only when you are away'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(Object, 'Back').last);
+    await tester.tap(find.text('Back'));
     await settle(tester, milliseconds: 400);
     expect(find.textContaining('same Wi-Fi as the camera'), findsOneWidget);
     await end(tester);
@@ -404,7 +404,9 @@ void main() {
     await settle(tester, milliseconds: 300);
     expect(find.text('203.0.113.9'), findsOneWidget);
 
-    await tester.tap(find.text('Run').at(3));
+    // The name lookup now says "Run again", so the host and port check is
+    // the third of the four that still say "Run".
+    await tester.tap(find.text('Run').at(2));
     await settle(tester, milliseconds: 300);
     expect(h.networkChecks.calls, contains('port home.example:554'));
     expect(find.text('42 ms'), findsOneWidget);
