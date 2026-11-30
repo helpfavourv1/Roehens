@@ -75,26 +75,27 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('where the system asks, the local network explanation comes next', (
-    WidgetTester tester,
-  ) async {
-    final ScreenHarness h = await ScreenHarness.boot(
-      tester,
-      permission: PermissionStatus.unknown,
-      afterRequest: PermissionStatus.granted,
-    );
-    await launch(tester, h);
-    await finishOnboarding(tester);
+  testWidgets(
+    'where the system asks, the local network explanation comes next',
+    (WidgetTester tester) async {
+      final ScreenHarness h = await ScreenHarness.boot(
+        tester,
+        permission: PermissionStatus.unknown,
+        afterRequest: PermissionStatus.granted,
+      );
+      await launch(tester, h);
+      await finishOnboarding(tester);
 
-    expect(find.text('Find cameras on your network'), findsOneWidget);
-    expect(find.text('Live'), findsNothing);
+      expect(find.text('Find cameras on your network'), findsOneWidget);
+      expect(find.text('Live'), findsNothing);
 
-    await tester.tap(find.text('Continue'));
-    await settle(tester, milliseconds: 800);
-    expect(find.text('Live'), findsOneWidget);
-    expect(h.permissionFake.status, PermissionStatus.granted);
-    await end(tester);
-  });
+      await tester.tap(find.text('Continue'));
+      await settle(tester, milliseconds: 800);
+      expect(find.text('Live'), findsOneWidget);
+      expect(h.permissionFake.status, PermissionStatus.granted);
+      await end(tester);
+    },
+  );
 
   testWidgets('ads start only after the first-launch steps', (
     WidgetTester tester,
@@ -109,47 +110,49 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('an unrecoverable error shows the fallback, and Try again returns', (
-    WidgetTester tester,
-  ) async {
-    final ScreenHarness h = await ScreenHarness.boot(tester);
-    final GlobalErrorHandler errors = await launch(tester, h);
-    await tester.runAsync(h.app.onboarding.complete);
+  testWidgets(
+    'an unrecoverable error shows the fallback, and Try again returns',
+    (WidgetTester tester) async {
+      final ScreenHarness h = await ScreenHarness.boot(tester);
+      final GlobalErrorHandler errors = await launch(tester, h);
+      await tester.runAsync(h.app.onboarding.complete);
 
-    errors.handle(StateError('boom'));
-    await settle(tester, milliseconds: 800);
-    expect(find.text('Something went wrong'), findsOneWidget);
+      errors.handle(StateError('boom'));
+      await settle(tester, milliseconds: 800);
+      expect(find.text('Something went wrong'), findsOneWidget);
 
-    await tester.tap(find.text('Try again'));
-    await settle(tester, milliseconds: 800);
-    expect(find.text('Something went wrong'), findsNothing);
-    expect(errors.fatalError.value, isNull);
-    await end(tester);
-  });
+      await tester.tap(find.text('Try again'));
+      await settle(tester, milliseconds: 800);
+      expect(find.text('Something went wrong'), findsNothing);
+      expect(errors.fatalError.value, isNull);
+      await end(tester);
+    },
+  );
 
-  testWidgets('leaving the app releases every player, returning restores them', (
-    WidgetTester tester,
-  ) async {
-    final ScreenHarness h = await ScreenHarness.boot(
-      tester,
-      cameras: <Camera>[
-        cameraWithSub(id: 'a', name: 'Porch'),
-        cameraWithSub(id: 'b', name: 'Garage', sortIndex: 1),
-      ],
-    );
-    await tester.runAsync(h.app.onboarding.complete);
-    await launch(tester, h);
-    expect(h.sessions.length, 2);
+  testWidgets(
+    'leaving the app releases every player, returning restores them',
+    (WidgetTester tester) async {
+      final ScreenHarness h = await ScreenHarness.boot(
+        tester,
+        cameras: <Camera>[
+          cameraWithSub(id: 'a', name: 'Porch'),
+          cameraWithSub(id: 'b', name: 'Garage', sortIndex: 1),
+        ],
+      );
+      await tester.runAsync(h.app.onboarding.complete);
+      await launch(tester, h);
+      expect(h.sessions.length, 2);
 
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    await settle(tester, milliseconds: 600);
-    expect(h.sessions.every((s) => s.disposed), isTrue);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await settle(tester, milliseconds: 600);
+      expect(h.sessions.every((s) => s.disposed), isTrue);
 
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    await settle(tester, milliseconds: 1500);
-    expect(h.sessions.length, 4);
-    await end(tester);
-  });
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await settle(tester, milliseconds: 1500);
+      expect(h.sessions.length, 4);
+      await end(tester);
+    },
+  );
 
   testWidgets('a system dialog (inactive) does not stop the video', (
     WidgetTester tester,
@@ -167,7 +170,9 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('memory pressure leaves one decoder', (WidgetTester tester) async {
+  testWidgets('memory pressure leaves one decoder', (
+    WidgetTester tester,
+  ) async {
     final ScreenHarness h = await ScreenHarness.boot(
       tester,
       cameras: <Camera>[

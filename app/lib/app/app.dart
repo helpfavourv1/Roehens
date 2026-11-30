@@ -115,13 +115,14 @@ class _RoehensAppState extends State<RoehensApp> {
               GlobalWidgetsLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
-              return AppPageRoute<T>(
-                settings: settings,
-                builder: builder,
-                reduceMotion: context.reduceMotion,
-              );
-            },
+            pageRouteBuilder:
+                <T>(RouteSettings settings, WidgetBuilder builder) {
+                  return AppPageRoute<T>(
+                    settings: settings,
+                    builder: builder,
+                    reduceMotion: context.reduceMotion,
+                  );
+                },
             builder: (BuildContext context, Widget? navigator) {
               final AppTokensData tokens = AppTokensData.resolve(
                 brightness: _brightness(context, app.theme.value),
