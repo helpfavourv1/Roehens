@@ -16,6 +16,10 @@ class Limits {
   static const int reconnectMaxAttempts = 10;
 
   // Concurrency (D3).
+  /// After the system reports memory pressure, only one tile decodes for this
+  /// long (D3: drop to posters for the rest).
+  static const Duration memoryPressureHold = Duration(minutes: 2);
+
   static const int phoneDecoderBudget = 4;
   static const int tabletDecoderBudget = 8;
   static const Duration posterRefresh = Duration(seconds: 5);

@@ -20,6 +20,7 @@ dependencies:
   in_app_purchase: ^3.2.0
   in_app_review: ^2.0.10
   intl: any
+  package_info_plus: any
   media_kit: ^1.2.6
   media_kit_libs_video: ^1.0.7
   media_kit_video: ^2.0.1

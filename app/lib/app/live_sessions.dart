@@ -98,6 +98,8 @@ class LiveSessions extends ChangeNotifier {
   bool _focusLowQuality = false;
   bool _focusSettled = false;
   bool _muted = false;
+  bool _pressure = false;
+  Timer? _pressureTimer;
   Timer? _settleTimer;
   Timer? _posterTimer;
 
@@ -178,6 +180,18 @@ class LiveSessions extends ChangeNotifier {
     }
   }
 
+  /// The system is short of memory: only one tile decodes for a while and the
+  /// rest wait as posters (D3). Normal budgets return afterwards.
+  void onMemoryPressure() {
+    _pressure = true;
+    _pressureTimer?.cancel();
+    _pressureTimer = Timer(Limits.memoryPressureHold, () {
+      _pressure = false;
+      _changed();
+    });
+    _changed();
+  }
+
   /// True while the fullscreen camera is muted.
   bool get isMuted => _muted;
 
@@ -251,7 +265,9 @@ class LiveSessions extends ChangeNotifier {
         final List<Camera> visible = layout.camerasOnPage(state.cameras);
         plan = planner.plan(
           visible: visible,
-          decoderBudget: GridPlanner.budgetFor(isTablet: _isTablet),
+          decoderBudget: _pressure
+              ? 1
+              : GridPlanner.budgetFor(isTablet: _isTablet),
           preferSubstream: settings.value.gridSubstreamDefault,
         );
         for (final TilePlan tile in plan.tiles) {
@@ -414,6 +430,7 @@ class LiveSessions extends ChangeNotifier {
     _disposed = true;
     _settleTimer?.cancel();
     _posterTimer?.cancel();
+    _pressureTimer?.cancel();
     cameras.removeListener(_changed);
     layout.removeListener(_changed);
     layout.page.removeListener(_changed);

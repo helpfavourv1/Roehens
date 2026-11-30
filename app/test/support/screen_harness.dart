@@ -29,6 +29,7 @@ class ScreenHarness {
     this.links,
     this.networkChecks,
     this.flagsSource,
+    this.consent,
   );
 
   final AppProviders app;
@@ -45,6 +46,9 @@ class ScreenHarness {
   final FakeLinks links;
   final FakeNetworkChecks networkChecks;
   final FakeFlags flagsSource;
+  final FakeConsent consent;
+
+  int get consentCalls => consent.gatherCalls;
 
   static Future<ScreenHarness> boot(
     WidgetTester tester, {
@@ -67,6 +71,7 @@ class ScreenHarness {
     final FakeLinks links = FakeLinks();
     final FakeNetworkChecks networkChecks = FakeNetworkChecks();
     final FakeFlags flagsSource = FakeFlags();
+    final FakeConsent consent = FakeConsent();
     for (final Camera c in cameras) {
       storage.cameras[c.id] = c;
     }
@@ -79,7 +84,7 @@ class ScreenHarness {
           vault: FakeVault(),
           purchase: purchase,
           ad: FakeAd(),
-          consent: FakeConsent(),
+          consent: consent,
           permission: permissionFake,
           discovery: discovery,
           fileTransfer: files,
@@ -116,6 +121,7 @@ class ScreenHarness {
       links,
       networkChecks,
       flagsSource,
+      consent,
     );
   }
 }

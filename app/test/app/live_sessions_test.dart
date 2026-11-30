@@ -236,4 +236,15 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(pool.keys, isEmpty);
   });
+
+  test('memory pressure leaves one decoder, then the budget returns', () async {
+    await boot(five());
+    live.setViewingGrid(viewing: true);
+    await waitUntil(() => pool.keys.length == 4);
+
+    live.onMemoryPressure();
+    await waitUntil(() => pool.keys.length == 1);
+    expect(live.plan.liveCount, 1);
+    expect(live.plan.tiles.length, 4);
+  });
 }

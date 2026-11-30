@@ -1,0 +1,18 @@
+import 'package:flutter/widgets.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:roehens/app/app_providers.dart';
+
+/// Everything that must exist before the first frame: the binding, the video
+/// engine, the app's version, and the providers with their local data loaded.
+/// Network work (the store, the flags) starts in the background inside
+/// [AppProviders.create], so launch is not held up by the network.
+Future<AppProviders> bootstrap() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
+  final PackageInfo info = await PackageInfo.fromPlatform();
+  return AppProviders.create(
+    appVersion: info.version,
+    buildNumber: info.buildNumber,
+  );
+}

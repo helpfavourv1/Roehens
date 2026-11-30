@@ -18,9 +18,16 @@ import 'package:roehens/widgets/wordmark.dart';
 /// is open); and the start. The product name shows on page 1 only. Finishing
 /// records it, then [onFinished] moves on to the local network explanation.
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, required this.onFinished});
+  const OnboardingScreen({
+    super.key,
+    required this.onFinished,
+    this.onOpenHelp,
+  });
 
   final VoidCallback onFinished;
+
+  /// Offered on the last page when the Help section is wired in.
+  final VoidCallback? onOpenHelp;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -105,10 +112,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                child: AppButton(
-                  label: last ? l10n.onboardingStart : l10n.onboardingNext,
-                  expand: true,
-                  onPressed: _next,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    if (last && widget.onOpenHelp != null) ...<Widget>[
+                      AppButton(
+                        label: l10n.helpTitle,
+                        icon: AppIconName.help,
+                        kind: AppButtonKind.secondary,
+                        expand: true,
+                        onPressed: widget.onOpenHelp,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                    AppButton(
+                      label: last ? l10n.onboardingStart : l10n.onboardingNext,
+                      expand: true,
+                      onPressed: _next,
+                    ),
+                  ],
                 ),
               ),
             ],
