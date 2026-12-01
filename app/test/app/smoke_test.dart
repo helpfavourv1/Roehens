@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roehens/app/app.dart';
+import 'package:roehens/app/boot_failure_app.dart';
 import 'package:roehens/core/contracts/permission_contract.dart';
 import 'package:roehens/core/errors/global_error_handler.dart';
 import 'package:roehens/core/models/camera.dart';
@@ -188,5 +189,18 @@ void main() {
     await settle(tester, milliseconds: 800);
     expect(h.app.live.plan.liveCount, 1);
     await end(tester);
+  });
+
+  testWidgets('if the app cannot start, a plain screen offers Try again', (
+    WidgetTester tester,
+  ) async {
+    int retries = 0;
+    await tester.pumpWidget(BootFailureApp(onRetry: () => retries++));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Something went wrong'), findsOneWidget);
+    expect(find.text('Report this'), findsNothing); // no providers to report with
+    await tester.tap(find.text('Try again'));
+    expect(retries, 1);
   });
 }

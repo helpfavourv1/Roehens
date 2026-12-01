@@ -349,7 +349,9 @@ while frontier:
             reach.add(d)
             frontier.append(d)
 unreached = [f for f in lib_files if f not in reach]
-entry = {os.path.join(LIB, 'main.dart')}
+# Start-up code that needs the real platform (plugins, the binding): it is
+# proven by running the app, not by a test.
+entry = {os.path.join(LIB, 'main.dart'), os.path.join(LIB, 'app', 'bootstrap.dart')}
 for f in unreached:
     r = rel(f).replace('\\', '/')
     if f in entry or '/spike/' in r:
