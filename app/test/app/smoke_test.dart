@@ -199,7 +199,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Something went wrong'), findsOneWidget);
-    expect(find.text('Report this'), findsNothing); // no providers to report with
+    expect(
+      find.text('Report this'),
+      findsNothing,
+    ); // no providers to report with
     await tester.tap(find.text('Try again'));
     expect(retries, 1);
   });
