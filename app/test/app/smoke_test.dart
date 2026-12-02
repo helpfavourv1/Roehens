@@ -188,6 +188,11 @@ void main() {
     tester.binding.handleMemoryPressure();
     await settle(tester, milliseconds: 800);
     expect(h.app.live.plan.liveCount, 1);
+
+    // After the hold, the normal budget returns.
+    await tester.pump(const Duration(minutes: 3));
+    await settle(tester, milliseconds: 800);
+    expect(h.app.live.plan.liveCount, 3);
     await end(tester);
   });
 
