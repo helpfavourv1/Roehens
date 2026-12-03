@@ -144,10 +144,14 @@ void main() {
       await launch(tester, h);
       expect(h.sessions.length, 2);
 
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      // Leaving: the system reports inactive, then hidden. Returning goes
+      // through inactive, as the framework requires.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       await settle(tester, milliseconds: 600);
       expect(h.sessions.every((s) => s.disposed), isTrue);
 
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await settle(tester, milliseconds: 1500);
       expect(h.sessions.length, 4);
