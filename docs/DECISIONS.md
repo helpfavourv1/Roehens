@@ -254,3 +254,18 @@ Also done first, as the prerequisites HANDOFF section 7 listed.
 11. **Tests:** 1,081 pass: catalog, strings, troubleshooter engine, address parsing and classification, public IP lookup (local server: no query, no user-agent, bad answers, timeouts), diagnostics service, help provider, and every Help screen.
 
 **Not yet proven:** the real public-IP request over the internet, Help on a device, and the English wording by a human who knows routers.
+
+## App shell (batch P6A)
+
+1. **Files:** `lib/app/{app,bootstrap,routes,lifecycle_observer,launch_controller,boot_failure_app}.dart` and the real `lib/main.dart` (it replaces the P0 stub). `launch_controller` and `boot_failure_app` are two files beyond the specification.
+2. **Host.** `RoehensApp` is a plain `WidgetsApp` (no Material). Above the navigator, in this order: `AppScope`, then inside the app's builder the text-scale clamp (up to 310 percent), `AppTokens` and the default text style, so menus, toasts and sheets read the tokens too. The theme follows System, Light or Dark; the cross-fade the specification asks for on theme change (200 ms) is **not** done yet. The script-aware line-height factor for non-Latin scripts is not applied yet either: both wait for P6B-P6G, when other languages exist.
+3. **First-launch order (D6)** is a small state machine (`LaunchController`): onboarding, then the local network explanation where the system asks and it has not been seen, then the tracking prompt (once, only where it is undecided), then consent and the ads SDK. Ads never start earlier; a test proves consent is not touched during onboarding. A returning person skips straight to Live.
+4. **Routes.** `AppRoutes` builds every place: add (with the troubleshooter pill on a failed test), edit, discovery (a tapped camera opens the form filled in; "by hand" opens it empty), Settings (with Help), and Help from the last onboarding page. There are no incoming deep links.
+5. **Lifecycle.** Hidden or paused releases every player; resumed brings them back staggered. Inactive (a system dialog or permission prompt) does not. While the picture-in-picture window is open the pause is held and applied when it closes (D15). A system memory-pressure signal leaves one decoder for two minutes, the rest as posters (D3, `LiveSessions.onMemoryPressure`).
+6. **Errors.** `main` installs the one global handler (Flutter, platform and zone errors). An unrecoverable error pushes the calm full-screen fallback over the app; Try again clears it. If the app cannot even create its providers, `BootFailureApp` shows Try again alone (it has nothing to report with).
+7. **Version and build** come from `package_info_plus`, read in `bootstrap`; the video engine is initialized there. The flags URL is still unset, so no kill-switch request is made yet.
+8. **CI.** `sqlite3` 3.7.0 (a test-only dependency through `sqflite_common_ffi`) started failing in CI because the native library it downloads no longer matches the hash that version expects. A `dependency_overrides` entry moves it to 3.9.2. It does not touch the app.
+9. **Audit.** `bootstrap.dart` is treated like `main.dart`: start-up code that needs the real platform and is proven by running the app.
+10. **Tests:** 1,099 pass. They start the whole app on fakes: first launch, returning person, the explanation, ads order, fatal fallback, lifecycle, memory pressure, boot failure, and navigation across Live, Cameras, Settings, Help, discovery, fullscreen and edit.
+
+**Not yet proven:** everything on a device. This batch produces the first APK of the real app (checkpoint CP2).
