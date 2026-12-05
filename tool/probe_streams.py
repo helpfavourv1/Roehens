@@ -1,114 +1,110 @@
-#!/usr/bin/env python3
-"""Checks that the spike streams answer from this machine.
+"""Checks whether public camera streams answer, from wherever this runs.
 
-Reads SPIKE_RTSP_URL and SPIKE_MJPEG_URL from the environment and prints only
-host, port and status lines. Credentials and full addresses are never printed.
+Reads one address per line from the STREAM_URLS environment variable. RTSP
+addresses get a DESCRIBE; MJPEG addresses are read for a few seconds and the
+JPEG frames counted; anything else is fetched once as a still picture. Prints
+one line per address. Used by the manual probe_streams workflow, because the
+development sandbox cannot reach the internet.
 """
 import os
+import re
 import socket
 import sys
+import time
 import urllib.request
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 
-def probe_rtsp(raw):
-    url = urlparse(raw)
-    host, port = url.hostname, url.port or 554
-    print(f"RTSP target {host}:{port}")
+def rtsp(url):
+    parts = urlsplit(url)
+    host, port = parts.hostname, parts.port or 554
+    started = time.time()
     try:
-        with socket.create_connection((host, port), timeout=8) as sock:
-            sock.settimeout(8)
-            safe = f"rtsp://{host}:{port}{url.path}"
-            sock.sendall(f"OPTIONS {safe} RTSP/1.0\r\nCSeq: 1\r\n\r\n".encode())
-            print("  OPTIONS ->", sock.recv(512).decode(errors="replace").splitlines()[0])
-            sock.sendall(
-                f"DESCRIBE {safe} RTSP/1.0\r\nCSeq: 2\r\nAccept: application/sdp\r\n\r\n".encode()
-            )
-            print("  DESCRIBE (no auth) ->", sock.recv(1024).decode(errors="replace").splitlines()[0])
+        sock = socket.create_connection((host, port), timeout=8)
     except Exception as error:
-        print("  RTSP probe failed:", type(error).__name__, error)
-
-
-def probe_http(raw):
-    url = urlparse(raw)
-    print(f"HTTP target {url.hostname}:{url.port or 80}")
+        return f"DEAD connect failed: {type(error).__name__}"
     try:
-        request = urllib.request.Request(raw, headers={"User-Agent": "Roehens-probe"})
-        with urllib.request.urlopen(request, timeout=10) as response:
-            print("  status", response.status, response.headers.get("Content-Type"))
-            print("  first bytes:", len(response.read(2048)))
+        request = (
+            f"DESCRIBE {url} RTSP/1.0\r\nCSeq: 1\r\n"
+            "User-Agent: probe\r\nAccept: application/sdp\r\n\r\n"
+        )
+        sock.sendall(request.encode())
+        sock.settimeout(8)
+        data = b""
+        while len(data) < 8192:
+            chunk = sock.recv(4096)
+            if not chunk:
+                break
+            data += chunk
+            if b"\r\n\r\n" in data and b"Content-Length" not in data:
+                break
+            if b"a=control" in data or b"m=video" in data:
+                break
+        text = data.decode("latin1", "replace")
+        status = text.split("\r\n", 1)[0] if text else "no answer"
+        codecs = re.findall(r"a=rtpmap:\d+ ([A-Za-z0-9\-]+)/", text)
+        size = re.findall(r"a=x-dimensions:(\d+),(\d+)", text)
+        took = int((time.time() - started) * 1000)
+        if status.startswith("RTSP/1.0 200"):
+            return f"OK {status} codecs={codecs} {size} in {took} ms"
+        return f"ANSWERS but {status} in {took} ms"
     except Exception as error:
-        print("  HTTP probe failed:", type(error).__name__, error)
+        return f"DEAD {type(error).__name__}: {error}"
+    finally:
+        sock.close()
 
 
-PUBLIC_RTSP = [
-    "rtsp://rtsp.stream/pattern",
-    "rtsp://rtsp.stream/movie",
-    "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mp4",
-    "rtsp://mm2.pcslab.com/mm/7h800.mp4",
-]
-PUBLIC_MJPEG = [
-    "http://webcam.mchcares.com/mjpg/video.mjpg",
-    "http://pendelcam.kip.uni-heidelberg.de/mjpg/video.mjpg",
-    "http://195.196.36.242/mjpg/video.mjpg",
-    "http://camera.buffalotrace.com/mjpg/video.mjpg",
-    "http://webcams.hotelcozumel.com.mx:6003/mjpg/video.mjpg",
-    "http://77.222.181.11:8080/mjpg/video.mjpg",
-]
+def http_get(url, seconds):
+    request = urllib.request.Request(url, headers={"User-Agent": "probe"})
+    started = time.time()
+    response = urllib.request.urlopen(request, timeout=10)
+    kind = response.headers.get("Content-Type", "")
+    body = b""
+    while time.time() - started < seconds and len(body) < 2_000_000:
+        chunk = response.read(16384)
+        if not chunk:
+            break
+        body += chunk
+    return kind, body, int((time.time() - started) * 1000)
 
 
-def rtsp_alive(raw):
-    url = urlparse(raw)
+def mjpeg(url):
     try:
-        with socket.create_connection((url.hostname, url.port or 554), timeout=6) as sock:
-            sock.settimeout(6)
-            sock.sendall(f"OPTIONS {raw} RTSP/1.0\r\nCSeq: 1\r\n\r\n".encode())
-            return b" 200" in sock.recv(256).split(b"\r\n")[0]
-    except Exception:
-        return False
+        kind, body, took = http_get(url, 5)
+    except Exception as error:
+        return f"DEAD {type(error).__name__}: {error}"
+    frames = body.count(b"\xff\xd8\xff")
+    ok = frames >= 1
+    return (
+        f"{'OK' if ok else 'ANSWERS but no JPEG'} type={kind.split(';')[0]} "
+        f"frames={frames} in {took} ms bytes={len(body)}"
+    )
 
 
-def mjpeg_alive(raw):
+def still(url):
     try:
-        request = urllib.request.Request(raw, headers={"User-Agent": "Roehens-probe"})
-        with urllib.request.urlopen(request, timeout=8) as response:
-            kind = response.headers.get("Content-Type", "")
-            return response.status == 200 and ("multipart" in kind or "jpeg" in kind)
-    except Exception:
-        return False
-
-
-def pick_public():
-    chosen = {"public_rtsp": "", "public_mjpeg": ""}
-    for raw in PUBLIC_RTSP:
-        alive = rtsp_alive(raw)
-        print(f"public RTSP {raw} -> {'ALIVE' if alive else 'no answer'}")
-        if alive and not chosen["public_rtsp"]:
-            chosen["public_rtsp"] = raw
-    for raw in PUBLIC_MJPEG:
-        alive = mjpeg_alive(raw)
-        print(f"public MJPEG {raw} -> {'ALIVE' if alive else 'no answer'}")
-        if alive and not chosen["public_mjpeg"]:
-            chosen["public_mjpeg"] = raw
-    output = os.environ.get("GITHUB_OUTPUT")
-    if output:
-        with open(output, "a") as handle:
-            for key, value in chosen.items():
-                handle.write(f"{key}={value}\n")
+        kind, body, took = http_get(url, 3)
+    except Exception as error:
+        return f"DEAD {type(error).__name__}: {error}"
+    ok = body[:3] == b"\xff\xd8\xff"
+    return (
+        f"{'OK' if ok else 'ANSWERS but not a JPEG'} type={kind.split(';')[0]} "
+        f"bytes={len(body)} in {took} ms"
+    )
 
 
 def main():
-    rtsp = os.environ.get("SPIKE_RTSP_URL", "")
-    mjpeg = os.environ.get("SPIKE_MJPEG_URL", "")
-    if rtsp:
-        probe_rtsp(rtsp)
-    else:
-        print("SPIKE_RTSP_URL is not set")
-    if mjpeg:
-        probe_http(mjpeg)
-    else:
-        print("SPIKE_MJPEG_URL is not set")
-    return 0
+    for line in os.environ.get("STREAM_URLS", "").splitlines():
+        url = line.strip()
+        if not url:
+            continue
+        if url.startswith("rtsp://"):
+            result = rtsp(url)
+        elif re.search(r"mjpe?g|video\.cgi|mjpg", url, re.I):
+            result = mjpeg(url)
+        else:
+            result = still(url)
+        print(f"PROBE {url} -> {result}", flush=True)
 
 
 if __name__ == "__main__":

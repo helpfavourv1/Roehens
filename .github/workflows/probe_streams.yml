@@ -1,0 +1,24 @@
+name: probe_streams
+
+# Manual. Asks whether public camera streams answer from a GitHub runner,
+# because the development sandbox has no internet access. The addresses are a
+# run input; nothing is stored in the repository.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: One stream address per line
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        env:
+          STREAM_URLS: ${{ inputs.urls }}
+        run: python3 tool/probe_streams.py
