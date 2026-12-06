@@ -104,7 +104,10 @@ def main():
             result = mjpeg(url)
         else:
             result = still(url)
-        print(f"PROBE {url} -> {result}", flush=True)
+        line = f"PROBE {url} -> {result}"
+        print(line, flush=True)
+        # Also an annotation, so the result can be read through the API.
+        print(f"::notice title=probe::{line}", flush=True)
 
 
 if __name__ == "__main__":
