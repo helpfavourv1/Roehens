@@ -4,18 +4,6 @@
   "@appName": {
     "description": "The product name, shown as the wordmark."
   },
-  "tabLive": "Live",
-  "@tabLive": {
-    "description": "Bottom bar label for the live camera grid."
-  },
-  "tabCameras": "Cameras",
-  "@tabCameras": {
-    "description": "Bottom bar label for the camera list."
-  },
-  "tabSettings": "Settings",
-  "@tabSettings": {
-    "description": "Bottom bar label for settings."
-  },
   "actionAddCamera": "Add camera",
   "@actionAddCamera": {
     "description": "Button that starts adding a camera."

@@ -100,23 +100,8 @@ abstract class AppLocalizations {
   /// **'Roehens'**
   String get appName;
 
-  /// Bottom bar label for the live camera grid.
-  ///
-  /// In en, this message translates to:
-  /// **'Live'**
-  String get tabLive;
 
-  /// Bottom bar label for the camera list.
-  ///
-  /// In en, this message translates to:
-  /// **'Cameras'**
-  String get tabCameras;
 
-  /// Bottom bar label for settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get tabSettings;
 
   /// Button that starts adding a camera.
   ///

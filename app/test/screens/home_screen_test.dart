@@ -6,6 +6,7 @@ import 'package:roehens/screens/home_screen.dart';
 import 'package:roehens/core/models/camera.dart';
 
 import '../support/live_fakes.dart';
+import '../support/home_helpers.dart';
 import '../support/pump_app.dart';
 import '../support/screen_harness.dart';
 
@@ -18,12 +19,7 @@ void main() {
     int found = 0;
     await pumpApp(
       tester,
-      HomeScreen(
-        isActive: true,
-        onAddCamera: () => added++,
-        onFindCameras: () => found++,
-        onEditCamera: (_) {},
-      ),
+      homeScreen(onAdd: () => added++, onFind: () => found++),
       providers: h.app,
     );
     await settle(tester, milliseconds: 300);
@@ -49,12 +45,7 @@ void main() {
     );
     await pumpApp(
       tester,
-      HomeScreen(
-        isActive: true,
-        onAddCamera: () {},
-        onFindCameras: () {},
-        onEditCamera: (_) {},
-      ),
+      homeScreen(),
       providers: h.app,
     );
     await settle(tester);
@@ -80,12 +71,7 @@ void main() {
     );
     await pumpApp(
       tester,
-      HomeScreen(
-        isActive: true,
-        onAddCamera: () {},
-        onFindCameras: () {},
-        onEditCamera: (_) {},
-      ),
+      homeScreen(),
       providers: h.app,
     );
     await settle(tester);
@@ -108,12 +94,7 @@ void main() {
     );
     await pumpApp(
       tester,
-      HomeScreen(
-        isActive: true,
-        onAddCamera: () {},
-        onFindCameras: () {},
-        onEditCamera: (_) {},
-      ),
+      homeScreen(),
       providers: h.app,
     );
     await settle(tester);
@@ -134,12 +115,7 @@ void main() {
     );
     await pumpApp(
       tester,
-      HomeScreen(
-        isActive: true,
-        onAddCamera: () {},
-        onFindCameras: () {},
-        onEditCamera: (_) {},
-      ),
+      homeScreen(),
       providers: h.app,
     );
     await settle(tester);

@@ -30,9 +30,12 @@ import 'package:roehens/ui/tokens/spacing_tokens.dart';
 /// The Settings tab. Help appears only when the app wires the Help section
 /// in ([onOpenHelp]); a row that opens nothing is never drawn.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, this.onOpenHelp});
+  const SettingsScreen({super.key, this.onOpenHelp, this.onBack});
 
   final VoidCallback? onOpenHelp;
+
+  /// Back to Live. Null where the screen is not opened from Live.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +44,11 @@ class SettingsScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        AppNavBar(title: l10n.settingsTitle),
+        AppNavBar(
+          title: l10n.settingsTitle,
+          onBack: onBack,
+          backLabel: onBack == null ? null : l10n.actionBack,
+        ),
         Expanded(
           child: ListenableBuilder(
             listenable: Listenable.merge(<Listenable>[

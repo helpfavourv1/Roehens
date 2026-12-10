@@ -173,11 +173,15 @@ class _Launch extends StatelessWidget {
             onDone: () => unawaited(controller.rationaleDone()),
           ),
           LaunchStep.ready => MainShell(
-            settingsBuilder: AppRoutes.settings,
             onAddCamera: () => unawaited(AppRoutes.addCamera(context)),
             onFindCameras: () => unawaited(AppRoutes.findCameras(context)),
             onEditCamera: (Camera camera) =>
                 unawaited(AppRoutes.editCamera(context, camera)),
+            onOpenHelp: () => unawaited(AppRoutes.openHelpHub(context)),
+            onOpenCameras: () => unawaited(AppRoutes.openCameras(context)),
+            onOpenSettings: () => unawaited(AppRoutes.openSettings(context)),
+            onSameWifi: () => unawaited(AppRoutes.sameWifi(context)),
+            onAwayFromHome: () => unawaited(AppRoutes.awayFromHome(context)),
           ),
         };
       },

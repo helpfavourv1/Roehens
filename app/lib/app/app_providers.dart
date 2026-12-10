@@ -185,6 +185,7 @@ class AppProviders {
     required this.gridPlanner,
     required this.videoBuilder,
     required this.live,
+    required this.liveCovers,
     required this.links,
     required this.help,
     required this.networkChecks,
@@ -240,6 +241,10 @@ class AppProviders {
 
   /// Which cameras decode, and their sessions (Live and fullscreen).
   final LiveSessions live;
+
+  /// How many screens are open over Live. While it is above zero the grid
+  /// releases its decoders and the ad slot collapses.
+  final ValueNotifier<int> liveCovers;
 
   /// Opens the mail app for feedback.
   final LinkContract links;
@@ -468,6 +473,7 @@ class AppProviders {
       gridPlanner: const GridPlanner(),
       videoBuilder: overrides.videoBuilder ?? buildVideoSurface,
       live: live,
+      liveCovers: ValueNotifier<int>(0),
       links: overrides.links ?? LinkService(logger: logger),
       help: HelpProvider(
         loader: overrides.helpLoader ?? rootBundle.loadString,
@@ -618,6 +624,7 @@ class AppProviders {
     }
     for (final ChangeNotifier notifier in <ChangeNotifier>[
       adState,
+      liveCovers,
       help,
       autoCycle,
       discovery,

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:roehens/app/app_providers.dart';
+import 'package:roehens/ui/icons/icon_license.dart';
 
 /// Everything that must exist before the first frame: the binding, the video
 /// engine, the app's version, and the providers with their local data loaded.
@@ -10,6 +11,8 @@ import 'package:roehens/app/app_providers.dart';
 Future<AppProviders> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
+  // The bundled fonts' licenses join the open-source licenses screen.
+  registerIconLicense();
   final PackageInfo info = await PackageInfo.fromPlatform();
   return AppProviders.create(
     appVersion: info.version,

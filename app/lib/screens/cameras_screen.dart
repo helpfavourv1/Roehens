@@ -35,8 +35,11 @@ class CamerasScreen extends StatefulWidget {
     super.key,
     required this.onAddCamera,
     required this.onEditCamera,
+    this.onBack,
   });
 
+  /// Back to Live. Null where the screen is not opened from Live.
+  final VoidCallback? onBack;
   final VoidCallback onAddCamera;
   final ValueChanged<Camera> onEditCamera;
 
@@ -141,6 +144,8 @@ class _CamerasScreenState extends State<CamerasScreen> {
       children: <Widget>[
         AppNavBar(
           title: l10n.camerasTitle,
+          onBack: widget.onBack,
+          backLabel: widget.onBack == null ? null : l10n.actionBack,
           actions: <Widget>[
             AppIconButton(
               icon: AppIconName.cameraAdd,

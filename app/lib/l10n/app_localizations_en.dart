@@ -12,14 +12,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appName => 'Roehens';
 
-  @override
-  String get tabLive => 'Live';
 
-  @override
-  String get tabCameras => 'Cameras';
 
-  @override
-  String get tabSettings => 'Settings';
 
   @override
   String get actionAddCamera => 'Add camera';

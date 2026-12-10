@@ -52,11 +52,15 @@ flutter:
 
   assets:
     - assets/fonts/LICENSE-phosphor.txt
+    - assets/fonts/LICENSE-sora.txt
     - assets/profiles/camera_profiles.json
     - assets/help/help_structure.json
     - assets/help/strings/
 
   fonts:
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora.ttf
     - family: PhosphorBold
       fonts:
         - asset: assets/fonts/Phosphor-Bold.ttf

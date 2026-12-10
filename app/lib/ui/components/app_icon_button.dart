@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:roehens/ui/components/app_pressable.dart';
+import 'package:roehens/ui/components/app_toast.dart';
 import 'package:roehens/ui/icons/app_icon.dart';
 import 'package:roehens/ui/icons/app_icons.dart';
 import 'package:roehens/ui/tokens/color_tokens.dart';
@@ -32,6 +33,7 @@ class AppIconButton extends StatelessWidget {
     this.tone = AppIconButtonTone.neutral,
     this.size = AppSizes.iconNavBar,
     this.weight = AppIconWeight.bold,
+    this.hintOnLongPress = false,
   });
 
   final AppIconName icon;
@@ -42,6 +44,9 @@ class AppIconButton extends StatelessWidget {
   final AppIconButtonTone tone;
   final double size;
   final AppIconWeight weight;
+
+  /// Pressing and holding shows the label, so an icon is never a mystery.
+  final bool hintOnLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +69,9 @@ class AppIconButton extends StatelessWidget {
     }
     return AppPressable(
       onTap: onPressed,
+      onLongPress: hintOnLongPress
+          ? () => AppToast.show(context, message: semanticLabel)
+          : null,
       borderRadius: AppRadius.allMd,
       semanticLabel: semanticLabel,
       minHitSize: const Size.square(AppSizes.touchTarget),

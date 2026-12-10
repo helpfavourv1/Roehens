@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 /// on the licenses screen. Called once at startup.
 void registerIconLicense() {
   LicenseRegistry.addLicense(_phosphorLicense);
+  LicenseRegistry.addLicense(_soraLicense);
 }
 
 Stream<LicenseEntry> _phosphorLicense() async* {
@@ -12,4 +13,12 @@ Stream<LicenseEntry> _phosphorLicense() async* {
     'assets/fonts/LICENSE-phosphor.txt',
   );
   yield LicenseEntryWithLineBreaks(<String>['Phosphor Icons'], text);
+}
+
+/// The wordmark's typeface (SIL Open Font License 1.1).
+Stream<LicenseEntry> _soraLicense() async* {
+  final String text = await rootBundle.loadString(
+    'assets/fonts/LICENSE-sora.txt',
+  );
+  yield LicenseEntryWithLineBreaks(<String>['Sora font'], text);
 }

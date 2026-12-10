@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roehens/app/app.dart';
-import 'package:roehens/core/errors/global_error_handler.dart';
 import 'package:roehens/core/contracts/discovery_contract.dart';
+import 'package:roehens/core/errors/global_error_handler.dart';
 import 'package:roehens/core/models/camera.dart';
 import 'package:roehens/core/models/discovery_result.dart';
 
@@ -31,6 +31,11 @@ Future<void> end(WidgetTester tester) async {
   await settle(tester, milliseconds: 5000);
 }
 
+Future<void> back(WidgetTester tester) async {
+  await tester.tap(find.bySemanticsLabel('Back'));
+  await settle(tester, milliseconds: 800);
+}
+
 void main() {
   testWidgets('Live offers the add form and network discovery', (
     WidgetTester tester,
@@ -41,8 +46,7 @@ void main() {
     await settle(tester, milliseconds: 800);
     expect(find.text('Stream address'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Back'));
-    await settle(tester, milliseconds: 800);
+    await back(tester);
     expect(find.text('No cameras yet'), findsWidgets);
 
     await tester.tap(find.text('Find cameras on my network'));
@@ -83,7 +87,7 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('saving a camera returns to the list with it on show', (
+  testWidgets('saving a camera returns to Live with it on show', (
     WidgetTester tester,
   ) async {
     final ScreenHarness h = await openApp(tester);
@@ -100,26 +104,51 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('Settings opens, and Help opens from it', (
+  testWidgets('Settings opens over Live with a back arrow, and Help from it', (
     WidgetTester tester,
   ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
     await openApp(tester);
-    await tester.tap(find.text('Settings'));
-    await settle(tester, milliseconds: 600);
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await settle(tester, milliseconds: 800);
     expect(find.text('Appearance'), findsOneWidget);
+    // The home header is not repeated: Settings has its own title and arrow.
+    expect(find.text('Roehens'), findsNothing);
 
     await tester.tap(find.text('Help'));
     await settle(tester, milliseconds: 1000);
     expect(find.text('Away from home'), findsWidgets);
     expect(find.text('Diagnostics'), findsWidgets);
+
+    await back(tester);
+    await back(tester);
+    expect(find.text('Roehens'), findsOneWidget);
+    semantics.dispose();
+    await end(tester);
+  });
+
+  testWidgets('Same Wi-Fi and Away from home open their help', (
+    WidgetTester tester,
+  ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    await openApp(tester);
+
+    await tester.tap(find.bySemanticsLabel('Same Wi-Fi'));
+    await settle(tester, milliseconds: 1000);
+    expect(find.textContaining('same router'), findsOneWidget);
+    await back(tester);
+
+    await tester.tap(find.bySemanticsLabel('Away from home'));
+    await settle(tester, milliseconds: 1000);
+    expect(find.text('Add a camera first so Help can test it.'), findsOneWidget);
+    semantics.dispose();
     await end(tester);
   });
 
   testWidgets('Help can start adding a camera', (WidgetTester tester) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
     await openApp(tester);
-    await tester.tap(find.text('Settings'));
-    await settle(tester, milliseconds: 600);
-    await tester.tap(find.text('Help'));
+    await tester.tap(find.bySemanticsLabel('Help'));
     await settle(tester, milliseconds: 1000);
 
     await tester.tap(find.text('Same Wi-Fi').first);
@@ -127,12 +156,14 @@ void main() {
     await tester.tap(find.text('Add a camera'));
     await settle(tester, milliseconds: 800);
     expect(find.text('Stream address'), findsOneWidget);
+    semantics.dispose();
     await end(tester);
   });
 
   testWidgets('a camera can be opened fullscreen and closed', (
     WidgetTester tester,
   ) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
     final ScreenHarness h = await openApp(
       tester,
       cameras: <Camera>[cameraWithSub(id: 'a', name: 'Porch')],
@@ -144,23 +175,37 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Close'));
     await settle(tester, milliseconds: 800);
     expect(h.app.live.focusedId, isNull);
+    semantics.dispose();
     await end(tester);
   });
 
-  testWidgets('the Cameras tab lists cameras and edits one', (
+  testWidgets('the camera list opens over Live, edits, and returns', (
     WidgetTester tester,
   ) async {
-    await openApp(
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    final ScreenHarness h = await openApp(
       tester,
       cameras: <Camera>[cameraWithSub(id: 'a', name: 'Porch')],
     );
-    await tester.tap(find.text('Cameras'));
-    await settle(tester, milliseconds: 600);
+    expect(h.sessions, isNotEmpty);
+
+    await tester.tap(find.bySemanticsLabel('Cameras'));
+    await settle(tester, milliseconds: 800);
+    expect(h.app.liveCovers.value, 1);
+    // While another screen is open over Live, its video is released.
+    expect(h.sessions.every((s) => s.disposed), isTrue);
+
     await tester.longPress(find.text('Porch'));
     await settle(tester, milliseconds: 600);
     await tester.tap(find.text('Edit'));
     await settle(tester, milliseconds: 1000);
     expect(find.text('Edit camera'), findsOneWidget);
+
+    await back(tester);
+    await back(tester);
+    expect(h.app.liveCovers.value, 0);
+    expect(h.sessions.where((s) => !s.disposed), isNotEmpty);
+    semantics.dispose();
     await end(tester);
   });
 }

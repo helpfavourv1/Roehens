@@ -32,15 +32,26 @@ import 'package:roehens/widgets/wordmark.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
-    required this.isActive,
     required this.onAddCamera,
     required this.onFindCameras,
     required this.onEditCamera,
+    required this.onOpenHelp,
+    required this.onOpenCameras,
+    required this.onOpenSettings,
+    required this.onSameWifi,
+    required this.onAwayFromHome,
   });
 
-  /// The Live tab is the one on screen.
-  final bool isActive;
   final VoidCallback onAddCamera;
+  final VoidCallback onOpenHelp;
+  final VoidCallback onOpenCameras;
+  final VoidCallback onOpenSettings;
+
+  /// Help: setting up a camera on the home network.
+  final VoidCallback onSameWifi;
+
+  /// Help: the remote access wizard.
+  final VoidCallback onAwayFromHome;
   final VoidCallback onFindCameras;
   final ValueChanged<Camera> onEditCamera;
 
@@ -61,16 +72,9 @@ class _HomeScreenState extends State<HomeScreen> {
       _app = AppScope.of(context);
       _onTick = _advance;
       _app.autoCycle.ticks.addListener(_onTick!);
+      _app.liveCovers.addListener(_sync);
     }
     _sync();
-  }
-
-  @override
-  void didUpdateWidget(HomeScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.isActive != widget.isActive) {
-      _sync();
-    }
   }
 
   @override
@@ -78,6 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final VoidCallback? listener = _onTick;
     if (listener != null) {
       _app.autoCycle.ticks.removeListener(listener);
+      _app.liveCovers.removeListener(_sync);
       scheduleMicrotask(() {
         _app.live.setViewingGrid(viewing: false);
         _app.adState.setLive(live: false);
@@ -86,8 +91,10 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Live is the screen the person sees: nothing is open over it.
+  bool get _active => _app.liveCovers.value == 0;
+
   void _sync() {
-    final bool active = widget.isActive;
     final bool tablet = context.isTablet;
     // Providers notify listeners, so this runs after the frame, never while
     // the tree is building.
@@ -95,6 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) {
         return;
       }
+      final bool active = _active;
       _app.live.setViewingGrid(viewing: active, isTablet: tablet);
       _app.adState.setLive(live: active);
       _app.autoCycle.setViewing(viewing: active);
@@ -102,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _advance() {
-    if (!mounted || !widget.isActive || _app.live.focusedId != null) {
+    if (!mounted || !_active || _app.live.focusedId != null) {
       return;
     }
     _app.layout.nextPage(cameraCount: _app.cameras.value.cameras.length);
@@ -130,44 +138,30 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        ListenableBuilder(
-          listenable: Listenable.merge(<Listenable>[
-            _app.settings,
-            _app.cameras,
-          ]),
-          builder: (BuildContext context, Widget? _) {
-            final bool cycling = _app.settings.value.autoCycleEnabled;
-            return AppNavBar(
-              leading: Wordmark(l10n.appName),
-              actions: <Widget>[
-                if (_app.cameras.value.cameras.length > 1)
-                  AppIconButton(
-                    icon: AppIconName.autoCycle,
-                    semanticLabel: cycling
-                        ? l10n.liveAutoCycleStop
-                        : l10n.liveAutoCycleStart,
-                    tone: cycling
-                        ? AppIconButtonTone.selected
-                        : AppIconButtonTone.neutral,
-                    onPressed: () => unawaited(
-                      _app.settings.setAutoCycle(enabled: !cycling),
-                    ),
-                  ),
-                if (_app.cameras.value.cameras.isNotEmpty)
-                  AppIconButton(
-                    icon: AppIconName.layoutGrid4,
-                    semanticLabel: l10n.liveLayoutButton,
-                    onPressed: () => unawaited(showLayoutSheet(context)),
-                  ),
-                AppIconButton(
-                  icon: AppIconName.cameraAdd,
-                  semanticLabel: l10n.actionAddCamera,
-                  onPressed: widget.onAddCamera,
-                ),
-              ],
-            );
-          },
+        AppNavBar(
+          leading: Wordmark(l10n.appName),
+          actions: <Widget>[
+            AppIconButton(
+              icon: AppIconName.help,
+              semanticLabel: l10n.helpTitle,
+              hintOnLongPress: true,
+              onPressed: widget.onOpenHelp,
+            ),
+            AppIconButton(
+              icon: AppIconName.cameraDome,
+              semanticLabel: l10n.camerasTitle,
+              hintOnLongPress: true,
+              onPressed: widget.onOpenCameras,
+            ),
+            AppIconButton(
+              icon: AppIconName.settings,
+              semanticLabel: l10n.settingsTitle,
+              hintOnLongPress: true,
+              onPressed: widget.onOpenSettings,
+            ),
+          ],
         ),
+        _actionsRow(context, l10n),
         PersistenceWarningBanner(
           issue: _app.persistence,
           degradedMessage: l10n.persistenceDegraded,
@@ -195,6 +189,70 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  /// The second row: the things done on Live. Icons only, each with a label
+  /// shown on press and hold and spoken by screen readers.
+  Widget _actionsRow(BuildContext context, AppLocalizations l10n) {
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[_app.settings, _app.cameras]),
+      builder: (BuildContext context, Widget? _) {
+        final bool cycling = _app.settings.value.autoCycleEnabled;
+        final int count = _app.cameras.value.cameras.length;
+        return Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              AppIconButton(
+                icon: AppIconName.wifi,
+                semanticLabel: l10n.helpHubSameWifiTitle,
+                hintOnLongPress: true,
+                onPressed: widget.onSameWifi,
+              ),
+              AppIconButton(
+                icon: AppIconName.globeNetwork,
+                semanticLabel: l10n.helpHubAwayTitle,
+                hintOnLongPress: true,
+                onPressed: widget.onAwayFromHome,
+              ),
+              AppIconButton(
+                icon: AppIconName.autoCycle,
+                semanticLabel: cycling
+                    ? l10n.liveAutoCycleStop
+                    : l10n.liveAutoCycleStart,
+                hintOnLongPress: true,
+                tone: cycling
+                    ? AppIconButtonTone.selected
+                    : AppIconButtonTone.neutral,
+                onPressed: count < 2
+                    ? null
+                    : () => unawaited(
+                        _app.settings.setAutoCycle(enabled: !cycling),
+                      ),
+              ),
+              AppIconButton(
+                icon: AppIconName.layoutGrid4,
+                semanticLabel: l10n.liveLayoutButton,
+                hintOnLongPress: true,
+                onPressed: count == 0
+                    ? null
+                    : () => unawaited(showLayoutSheet(context)),
+              ),
+              AppIconButton(
+                icon: AppIconName.cameraAdd,
+                semanticLabel: l10n.actionAddCamera,
+                hintOnLongPress: true,
+                onPressed: widget.onAddCamera,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

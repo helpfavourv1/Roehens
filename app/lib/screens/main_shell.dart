@@ -2,48 +2,42 @@ import 'package:flutter/widgets.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/models/camera.dart';
-import 'package:roehens/l10n/app_localizations.dart';
-import 'package:roehens/screens/cameras_screen.dart';
 import 'package:roehens/screens/home_screen.dart';
-import 'package:roehens/ui/components/app_bottom_bar.dart';
 import 'package:roehens/ui/components/app_scaffold.dart';
-import 'package:roehens/ui/icons/app_icons.dart';
 import 'package:roehens/widgets/banner_ad_slot.dart';
 
-/// The frame of the three main tabs: Live, Cameras and Settings.
+/// Live, the home of the app, with the banner ad slot at the bottom edge.
 ///
-/// It hosts the banner ad slot above the bottom bar, on Live only (C8.4). The
-/// bar and the slot collapse together under the keyboard. Each tab keeps its
-/// own state while another is shown.
+/// Cameras, Settings and Help are separate screens opened from Live's header,
+/// each with its own back arrow; there is no bottom bar. The slot collapses
+/// under the keyboard and whenever another screen is open over Live (C8.4).
 class MainShell extends StatefulWidget {
   const MainShell({
     super.key,
-    required this.settingsBuilder,
     required this.onAddCamera,
     required this.onFindCameras,
     required this.onEditCamera,
+    required this.onOpenHelp,
+    required this.onOpenCameras,
+    required this.onOpenSettings,
+    required this.onSameWifi,
+    required this.onAwayFromHome,
   });
 
-  /// The Settings tab (batch P5C); the app shell passes it in.
-  final WidgetBuilder settingsBuilder;
   final VoidCallback onAddCamera;
   final VoidCallback onFindCameras;
   final ValueChanged<Camera> onEditCamera;
+  final VoidCallback onOpenHelp;
+  final VoidCallback onOpenCameras;
+  final VoidCallback onOpenSettings;
+  final VoidCallback onSameWifi;
+  final VoidCallback onAwayFromHome;
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  static const int _live = 0;
-  final ValueNotifier<int> _index = ValueNotifier<int>(_live);
-
-  @override
-  void dispose() {
-    _index.dispose();
-    super.dispose();
-  }
-
   bool _keyboardUp = false;
   int _widthDp = 0;
 
@@ -68,56 +62,24 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final AppProviders app = AppScope.of(context);
     _reportLayout(app, MediaQuery.of(context));
-    return ValueListenableBuilder<int>(
-      valueListenable: _index,
-      builder: (BuildContext context, int index, Widget? _) {
-        return AppScaffold(
-          body: IndexedStack(
-            index: index,
-            children: <Widget>[
-              HomeScreen(
-                isActive: index == _live,
-                onAddCamera: widget.onAddCamera,
-                onFindCameras: widget.onFindCameras,
-                onEditCamera: widget.onEditCamera,
-              ),
-              CamerasScreen(
-                onAddCamera: widget.onAddCamera,
-                onEditCamera: widget.onEditCamera,
-              ),
-              Builder(builder: widget.settingsBuilder),
-            ],
-          ),
-          bottomEmbed: index == _live
-              ? BannerAdSlot(
-                  state: app.adState,
-                  viewBuilder: (Object view) =>
-                      view is Widget ? view : const SizedBox.shrink(),
-                )
-              : null,
-          bottomBar: AppBottomBar(
-            selectedIndex: index,
-            onSelected: (int next) => _index.value = next,
-            items: <AppBottomBarItem>[
-              AppBottomBarItem(
-                icon: AppIconName.layoutGrid4,
-                label: l10n.tabLive,
-              ),
-              AppBottomBarItem(
-                icon: AppIconName.cameraDome,
-                label: l10n.tabCameras,
-              ),
-              AppBottomBarItem(
-                icon: AppIconName.settings,
-                label: l10n.tabSettings,
-              ),
-            ],
-          ),
-        );
-      },
+    return AppScaffold(
+      body: HomeScreen(
+        onAddCamera: widget.onAddCamera,
+        onFindCameras: widget.onFindCameras,
+        onEditCamera: widget.onEditCamera,
+        onOpenHelp: widget.onOpenHelp,
+        onOpenCameras: widget.onOpenCameras,
+        onOpenSettings: widget.onOpenSettings,
+        onSameWifi: widget.onSameWifi,
+        onAwayFromHome: widget.onAwayFromHome,
+      ),
+      bottomEmbed: BannerAdSlot(
+        state: app.adState,
+        viewBuilder: (Object view) =>
+            view is Widget ? view : const SizedBox.shrink(),
+      ),
     );
   }
 }

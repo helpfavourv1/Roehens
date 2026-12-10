@@ -43,7 +43,8 @@ void main() {
     await launch(tester, h);
 
     expect(find.text('All your cameras in one place'), findsOneWidget);
-    expect(find.text('Live'), findsNothing); // no tab bar yet
+    expect(find.text('Roehens'), findsOneWidget); // the page-1 wordmark only
+    expect(find.text('No cameras yet'), findsNothing);
     await end(tester);
   });
 
@@ -53,9 +54,7 @@ void main() {
     await finishOnboarding(tester);
 
     expect(find.text('No cameras yet'), findsWidgets);
-    expect(find.text('Live'), findsOneWidget);
-    expect(find.text('Cameras'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Roehens'), findsOneWidget);
     expect(h.app.onboarding.needsOnboarding, isFalse);
     await end(tester);
   });
@@ -88,11 +87,11 @@ void main() {
       await finishOnboarding(tester);
 
       expect(find.text('Find cameras on your network'), findsOneWidget);
-      expect(find.text('Live'), findsNothing);
+      expect(find.text('No cameras yet'), findsNothing);
 
       await tester.tap(find.text('Continue'));
       await settle(tester, milliseconds: 800);
-      expect(find.text('Live'), findsOneWidget);
+      expect(find.text('No cameras yet'), findsWidgets);
       expect(h.permissionFake.status, PermissionStatus.granted);
       await end(tester);
     },
