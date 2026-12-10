@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appName => 'Roehens';
 
-
-
-
   @override
   String get actionAddCamera => 'Add camera';
 

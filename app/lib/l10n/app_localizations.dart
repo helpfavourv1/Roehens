@@ -100,9 +100,6 @@ abstract class AppLocalizations {
   /// **'Roehens'**
   String get appName;
 
-
-
-
   /// Button that starts adding a camera.
   ///
   /// In en, this message translates to:
