@@ -65,7 +65,14 @@ void main() {
     ]) {
       await tester.tap(find.bySemanticsLabel(label));
     }
-    expect(taps.log, <String>['help', 'cameras', 'settings', 'wifi', 'away', 'add']);
+    expect(taps.log, <String>[
+      'help',
+      'cameras',
+      'settings',
+      'wifi',
+      'away',
+      'add',
+    ]);
     semantics.dispose();
   });
 
@@ -94,7 +101,11 @@ void main() {
     await settle(tester, milliseconds: 400);
 
     expect(
-      tester.getSemantics(find.bySemanticsLabel('Layout')).flagsCollection.isEnabled.toString(),
+      tester
+          .getSemantics(find.bySemanticsLabel('Layout'))
+          .flagsCollection
+          .isEnabled
+          .toString(),
       contains('false'),
     );
     semantics.dispose();

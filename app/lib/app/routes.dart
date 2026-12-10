@@ -58,9 +58,8 @@ class AppRoutes {
       await openCameraEdit(
         context,
         prefill: prefill,
-        onOpenTroubleshooter: () => unawaited(
-          openTroubleshooter(context, helpActions(context)),
-        ),
+        onOpenTroubleshooter: () =>
+            unawaited(openTroubleshooter(context, helpActions(context))),
       );
     });
   }
@@ -70,9 +69,8 @@ class AppRoutes {
       await openCameraEdit(
         context,
         camera: camera,
-        onOpenTroubleshooter: () => unawaited(
-          openTroubleshooter(context, helpActions(context)),
-        ),
+        onOpenTroubleshooter: () =>
+            unawaited(openTroubleshooter(context, helpActions(context))),
       );
     });
   }

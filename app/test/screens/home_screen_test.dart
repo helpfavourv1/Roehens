@@ -43,11 +43,7 @@ void main() {
         cameraWithSub(id: 'b', name: 'Garage', sortIndex: 1),
       ],
     );
-    await pumpApp(
-      tester,
-      homeScreen(),
-      providers: h.app,
-    );
+    await pumpApp(tester, homeScreen(), providers: h.app);
     await settle(tester);
 
     expect(find.text('Porch'), findsOneWidget);
@@ -69,11 +65,7 @@ void main() {
           cameraWithSub(id: 'c$i', name: 'Cam $i', sortIndex: i),
       ],
     );
-    await pumpApp(
-      tester,
-      homeScreen(),
-      providers: h.app,
-    );
+    await pumpApp(tester, homeScreen(), providers: h.app);
     await settle(tester);
 
     expect(find.semantics.byValue('Page 1 of 2'), findsOneWidget);
@@ -92,11 +84,7 @@ void main() {
           cameraWithSub(id: 'c$i', name: 'Cam $i', sortIndex: i),
       ],
     );
-    await pumpApp(
-      tester,
-      homeScreen(),
-      providers: h.app,
-    );
+    await pumpApp(tester, homeScreen(), providers: h.app);
     await settle(tester);
 
     await tester.fling(find.text('Cam 0'), const Offset(-300, 0), 1500);
@@ -113,11 +101,7 @@ void main() {
       tester,
       cameras: <Camera>[cameraWithSub(id: 'a', name: 'Porch')],
     );
-    await pumpApp(
-      tester,
-      homeScreen(),
-      providers: h.app,
-    );
+    await pumpApp(tester, homeScreen(), providers: h.app);
     await settle(tester);
 
     await tester.tap(find.text('Porch'));

@@ -140,7 +140,10 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Away from home'));
     await settle(tester, milliseconds: 1000);
-    expect(find.text('Add a camera first so Help can test it.'), findsOneWidget);
+    expect(
+      find.text('Add a camera first so Help can test it.'),
+      findsOneWidget,
+    );
     semantics.dispose();
     await end(tester);
   });
