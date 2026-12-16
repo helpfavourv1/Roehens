@@ -153,7 +153,9 @@ class _AppPressableState extends State<AppPressable> {
         child: Semantics(
           container: true,
           button: true,
-          enabled: enabled,
+          // Reported by the main action: a control whose tap is off is
+          // disabled even if press and hold still shows its label.
+          enabled: widget.onTap != null,
           selected: widget.selected,
           toggled: widget.toggled,
           label: label,

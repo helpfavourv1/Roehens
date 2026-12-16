@@ -75,9 +75,11 @@ class AppIconButton extends StatelessWidget {
       borderRadius: AppRadius.allMd,
       semanticLabel: semanticLabel,
       minHitSize: const Size.square(AppSizes.touchTarget),
-      child: SizedBox.square(
-        dimension: AppSizes.iconChip,
-        child: DecoratedBox(
+      child: Opacity(
+        opacity: onPressed == null ? AppSizes.disabledOpacity : 1,
+        child: SizedBox.square(
+          dimension: AppSizes.iconChip,
+          child: DecoratedBox(
           decoration: BoxDecoration(
             color: plate,
             borderRadius: AppRadius.allMd,
@@ -94,6 +96,7 @@ class AppIconButton extends StatelessWidget {
                   : weight,
             ),
           ),
+        ),
         ),
       ),
     );

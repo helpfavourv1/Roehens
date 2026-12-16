@@ -59,6 +59,9 @@ class AppSizes {
   /// Width over height of the small theme pictures on the Appearance screen.
   static const double themePreviewAspect = 1.4;
 
+  /// How faint a control looks when its main action is off.
+  static const double disabledOpacity = 0.4;
+
   /// Diameter of one dot of the page indicator.
   static const double pageDot = 8;
 
