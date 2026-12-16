@@ -80,23 +80,23 @@ class AppIconButton extends StatelessWidget {
         child: SizedBox.square(
           dimension: AppSizes.iconChip,
           child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: plate,
-            borderRadius: AppRadius.allMd,
-          ),
-          child: Center(
-            child: AppIcon(
-              icon,
-              size: size,
-              color: glyph,
-              weight:
-                  tone == AppIconButtonTone.selected ||
-                      tone == AppIconButtonTone.overVideoSelected
-                  ? AppIconWeight.fill
-                  : weight,
+            decoration: BoxDecoration(
+              color: plate,
+              borderRadius: AppRadius.allMd,
+            ),
+            child: Center(
+              child: AppIcon(
+                icon,
+                size: size,
+                color: glyph,
+                weight:
+                    tone == AppIconButtonTone.selected ||
+                        tone == AppIconButtonTone.overVideoSelected
+                    ? AppIconWeight.fill
+                    : weight,
+              ),
             ),
           ),
-        ),
         ),
       ),
     );
