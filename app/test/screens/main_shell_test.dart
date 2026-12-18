@@ -104,14 +104,20 @@ void main() {
 
     for (final String label in <String>['Layout', 'Start auto-cycle']) {
       expect(
-        tester.getSemantics(find.bySemanticsLabel(label)).flagsCollection.isEnabled,
+        tester
+            .getSemantics(find.bySemanticsLabel(label))
+            .flagsCollection
+            .isEnabled,
         Tristate.isFalse,
         reason: label,
       );
     }
     // The icons that do not need a camera stay available.
     expect(
-      tester.getSemantics(find.bySemanticsLabel('Add camera')).flagsCollection.isEnabled,
+      tester
+          .getSemantics(find.bySemanticsLabel('Add camera'))
+          .flagsCollection
+          .isEnabled,
       Tristate.isTrue,
     );
     semantics.dispose();
