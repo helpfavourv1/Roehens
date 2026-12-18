@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roehens/core/models/camera.dart';
@@ -100,13 +102,17 @@ void main() {
     await pumpApp(tester, Taps().shell(), providers: h.app);
     await settle(tester, milliseconds: 400);
 
+    for (final String label in <String>['Layout', 'Start auto-cycle']) {
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(label)).flagsCollection.isEnabled,
+        Tristate.isFalse,
+        reason: label,
+      );
+    }
+    // The icons that do not need a camera stay available.
     expect(
-      tester
-          .getSemantics(find.bySemanticsLabel('Layout'))
-          .flagsCollection
-          .isEnabled
-          .toString(),
-      contains('false'),
+      tester.getSemantics(find.bySemanticsLabel('Add camera')).flagsCollection.isEnabled,
+      Tristate.isTrue,
     );
     semantics.dispose();
   });
