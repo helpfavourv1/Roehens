@@ -115,7 +115,7 @@ void main() {
     // The icons that do not need a camera stay available.
     expect(
       tester
-          .getSemantics(find.bySemanticsLabel('Add camera'))
+          .getSemantics(find.bySemanticsLabel('Add camera').first)
           .flagsCollection
           .isEnabled,
       Tristate.isTrue,
