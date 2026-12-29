@@ -19,7 +19,10 @@ class MigrationRegistry {
 
   /// Every migration of the shipped schema.
   factory MigrationRegistry.standard() {
-    return MigrationRegistry(const <Migration>[M001InitialSchema(), M002CameraSecure()]);
+    return MigrationRegistry(const <Migration>[
+      M001InitialSchema(),
+      M002CameraSecure(),
+    ]);
   }
 
   final List<Migration> _migrations;

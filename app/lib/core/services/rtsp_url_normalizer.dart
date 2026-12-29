@@ -83,7 +83,9 @@ class RtspUrlNormalizer {
     }
 
     final bool isRtsp = scheme == 'rtsp';
-    final int port = uri.hasPort ? uri.port : (isRtsp ? 554 : (scheme == 'https' ? 443 : 80));
+    final int port = uri.hasPort
+        ? uri.port
+        : (isRtsp ? 554 : (scheme == 'https' ? 443 : 80));
     if (port < 1 || port > 65535) {
       return _error(ErrorClass.pathNotFound, 'port is out of range');
     }
