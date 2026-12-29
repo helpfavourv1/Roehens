@@ -60,7 +60,7 @@ def http_get(url, seconds):
     response = urllib.request.urlopen(request, timeout=10)
     kind = response.headers.get("Content-Type", "")
     body = b""
-    while time.time() - started < seconds and len(body) < 2_000_000:
+    while time.time() - started < seconds and len(body) < 20_000_000:
         chunk = response.read(16384)
         if not chunk:
             break
