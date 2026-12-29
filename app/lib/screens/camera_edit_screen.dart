@@ -403,9 +403,8 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
 
   /// Fills the form with one of our own sample cameras.
   void _useSample(String url, String name) {
-    final ParsedStreamAddress address = RtspUrlNormalizer.parse(
-      url,
-    ).valueOrNull!;
+    final ParsedStreamAddress address = RtspUrlNormalizer.parse(url)
+        .valueOrNull!;
     final CameraFormValues values = CameraForm.applyAddress(
       _collect(),
       address,

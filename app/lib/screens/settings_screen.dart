@@ -326,9 +326,8 @@ class SettingsScreen extends StatelessWidget {
           AppListRow(
             title: l10n.settingsTerms,
             leading: AppIconName.info,
-            onTap: () => unawaited(
-              app.links.openWeb(Uri.parse(AppConstants.termsUrl)),
-            ),
+            onTap: () =>
+                unawaited(app.links.openWeb(Uri.parse(AppConstants.termsUrl))),
           ),
           AppListRow(
             title: l10n.settingsSupport,
