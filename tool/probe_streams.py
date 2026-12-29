@@ -70,7 +70,7 @@ def http_get(url, seconds):
 
 def mjpeg(url):
     try:
-        kind, body, took = http_get(url, 5)
+        kind, body, took = http_get(url, int(os.environ.get("PROBE_SECONDS") or 5))
     except Exception as error:
         return f"DEAD {type(error).__name__}: {error}"
     frames = body.count(b"\xff\xd8\xff")

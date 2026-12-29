@@ -9,6 +9,9 @@ on:
       urls:
         description: One stream address per line
         required: true
+      seconds:
+        description: How long to read an MJPEG stream
+        default: '5'
 
 permissions:
   contents: read
@@ -21,4 +24,5 @@ jobs:
       - name: Probe
         env:
           STREAM_URLS: ${{ inputs.urls }}
+          PROBE_SECONDS: ${{ inputs.seconds }}
         run: python3 tool/probe_streams.py
