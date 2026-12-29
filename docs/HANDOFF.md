@@ -163,3 +163,6 @@ At the end of every batch: append a `DECISIONS.md` section (what changed from th
 
 ## Update 29 Dec 2026 (supersedes earlier "next" notes)
 Current: N1 done; website files added; N2, N3, N4 to do (see DECISIONS.md, last entry), then emulator tests on the real app, APK, then P6B onward. Waiting on the owner: the deployed site URL.
+
+## Site live (29 Dec 2026)
+https://roehens.helpfavourv1.workers.dev. Sample stream verified from a GitHub runner: 240 frames in 60 s; snapshot OK. App wired: flags URL, sample cameras on Add camera, Privacy/Terms/Support rows. Email address appears on the Support page only.

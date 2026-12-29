@@ -32,4 +32,14 @@ class LinkService implements LinkContract {
       return false;
     }
   }
+
+  @override
+  Future<bool> openWeb(Uri url) async {
+    try {
+      return await launchUrl(url, mode: LaunchMode.externalApplication);
+    } catch (error) {
+      _logger.warning('link', 'could not open a web page', error: error);
+      return false;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:roehens/core/constants/app_constants.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/constants/languages.dart';
@@ -315,6 +316,27 @@ class SettingsScreen extends StatelessWidget {
         title: l10n.settingsGroupData,
         footer: l10n.settingsDeleteAllHelp,
         children: <Widget>[
+          AppListRow(
+            title: l10n.settingsPrivacy,
+            leading: AppIconName.shield,
+            onTap: () => unawaited(
+              app.links.openWeb(Uri.parse(AppConstants.privacyUrl)),
+            ),
+          ),
+          AppListRow(
+            title: l10n.settingsTerms,
+            leading: AppIconName.info,
+            onTap: () => unawaited(
+              app.links.openWeb(Uri.parse(AppConstants.termsUrl)),
+            ),
+          ),
+          AppListRow(
+            title: l10n.settingsSupport,
+            leading: AppIconName.help,
+            onTap: () => unawaited(
+              app.links.openWeb(Uri.parse(AppConstants.supportUrl)),
+            ),
+          ),
           AppListRow(
             title: l10n.settingsLicenses,
             leading: AppIconName.book,

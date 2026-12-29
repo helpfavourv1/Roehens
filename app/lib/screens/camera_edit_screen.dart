@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
+import 'package:roehens/core/constants/app_constants.dart';
 import 'package:roehens/core/errors/app_error.dart';
 import 'package:roehens/core/errors/error_class.dart';
 import 'package:roehens/core/errors/result.dart';
@@ -366,7 +367,11 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
               physics: const ClampingScrollPhysics(),
               padding: const EdgeInsets.all(AppSpacing.md),
               children: <Widget>[
-                if (widget.camera == null) _addressField(l10n),
+                if (widget.camera == null) ...<Widget>[
+                  _samples(l10n),
+                  _gap(),
+                  _addressField(l10n),
+                ],
                 _cameraSection(l10n),
                 _signInSection(l10n),
                 _streamsSection(l10n),
@@ -395,6 +400,43 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
   }
 
   Widget _gap() => const SizedBox(height: AppSpacing.md);
+
+  /// Fills the form with one of our own sample cameras.
+  void _useSample(String url, String name) {
+    final ParsedStreamAddress address = RtspUrlNormalizer.parse(
+      url,
+    ).valueOrNull!;
+    final CameraFormValues values = CameraForm.applyAddress(
+      _collect(),
+      address,
+    );
+    _show(
+      values.copyWith(
+        name: values.name.trim().isEmpty ? name : values.name,
+        username: '',
+        password: '',
+      ),
+    );
+    _clearTest();
+  }
+
+  Widget _samples(AppLocalizations l10n) {
+    return AppSection(
+      title: l10n.editSampleTitle,
+      footer: l10n.editSampleHelp,
+      children: <Widget>[
+        for (final (String title, String url) in <(String, String)>[
+          (l10n.editSampleStream, AppConstants.sampleStreamUrl),
+          (l10n.editSampleSnapshot, AppConstants.sampleSnapshotUrl),
+        ])
+          AppListRow(
+            title: title,
+            showChevron: false,
+            onTap: () => _useSample(url, title),
+          ),
+      ],
+    );
+  }
 
   Widget _addressField(AppLocalizations l10n) {
     return Padding(

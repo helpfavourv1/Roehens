@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:roehens/core/constants/app_constants.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/ui/icons/icon_license.dart';
 
@@ -17,5 +18,6 @@ Future<AppProviders> bootstrap() async {
   return AppProviders.create(
     appVersion: info.version,
     buildNumber: info.buildNumber,
+    flagsUrl: Uri.parse(AppConstants.flagsUrl),
   );
 }

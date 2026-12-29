@@ -499,6 +499,34 @@
   "@editHttps": {
     "description": "Label of the HTTPS switch for MJPEG and snapshot cameras."
   },
+  "editSampleTitle": "Try a sample camera",
+  "@editSampleTitle": {
+    "description": "Heading of the sample cameras on the Add camera form."
+  },
+  "editSampleHelp": "Tap one to fill the form, then test the connection and save.",
+  "@editSampleHelp": {
+    "description": "Note under the sample cameras."
+  },
+  "editSampleStream": "Sample video",
+  "@editSampleStream": {
+    "description": "Sample MJPEG camera."
+  },
+  "editSampleSnapshot": "Sample snapshot",
+  "@editSampleSnapshot": {
+    "description": "Sample snapshot camera."
+  },
+  "settingsPrivacy": "Privacy policy",
+  "@settingsPrivacy": {
+    "description": "Opens the privacy policy web page."
+  },
+  "settingsTerms": "Terms of use",
+  "@settingsTerms": {
+    "description": "Opens the terms web page."
+  },
+  "settingsSupport": "Support website",
+  "@settingsSupport": {
+    "description": "Opens the support web page."
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

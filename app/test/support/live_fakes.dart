@@ -103,6 +103,13 @@ class FakeLinks implements LinkContract {
   final List<({String to, String subject, String body})> mails =
       <({String to, String subject, String body})>[];
   bool canOpen = true;
+  final List<Uri> pages = <Uri>[];
+
+  @override
+  Future<bool> openWeb(Uri url) async {
+    pages.add(url);
+    return canOpen;
+  }
 
   @override
   Future<bool> composeMail({
