@@ -160,3 +160,6 @@ At the end of every batch: append a `DECISIONS.md` section (what changed from th
 - **P6A is done and green** (1,099 tests). `lib/main.dart` now starts the real app. The first APK of it is the `android_debug` run with entrypoint `lib/main.dart` (CP2).
 - **Next:** read the owner's CP2 feedback (screenshots plus a verdict against Google Home), fix, then P6B (localization core: `app_en.arb` is the template with 349 strings; add `es_419, fr, de, pt_BR, ar` and their `help_<tag>.json`, the parity tests and `tool/arb_merge.dart`). Remember: apply the per-script line-height factor and the theme cross-fade (see DECISIONS "App shell" item 2).
 - **Still open:** drag reorder in the layout sheet; Privacy, Terms and website Support rows (P7C); the P7D privacy disclosures; a router-literate read of the Help English; flags URL and AdMob IDs; picture-in-picture, iOS and a real camera are untested.
+
+## Update 29 Dec 2026 (supersedes earlier "next" notes)
+Current: N1 done; website files added; N2, N3, N4 to do (see DECISIONS.md, last entry), then emulator tests on the real app, APK, then P6B onward. Waiting on the owner: the deployed site URL.

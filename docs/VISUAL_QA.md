@@ -45,3 +45,6 @@ Picture-in-picture (the test phone does not support it) and anything on iOS (no 
 Implemented (Gate 1 passed) and not yet looked at on a device: main shell, Live, fullscreen, Cameras, layout sheet, camera edit, brand picker, discovery, import and export, settings, appearance, language, upgrade, onboarding, local network explanation, about, licenses and the fatal error screen. To judge on the Redmi 25028RN03A against Google Home once an APK of the real app exists (after P6A): tile and grid spacing, page dots, fullscreen controls over real video, the layout sheet at 200 percent text, the cameras list, and the status sheet on 16-up tiles. Not testable here: picture-in-picture, iOS.
 
 Also open at CP2: the Help hub, article, remote-access wizard, troubleshooter and diagnostics screens (Gate 1 passed, not yet seen on a device).
+
+## CP2 (real app, Redmi): open items
+Header/navigation (done in N1, not seen on device); add-camera discovery and pasted address (N2); tile refresh, status words, empty space, cropping, stream limit, banner (N3); reorder by drag, intro replay, startup speed (N4); language switching (P6B-P6G).

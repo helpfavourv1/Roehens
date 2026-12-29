@@ -269,3 +269,14 @@ Also done first, as the prerequisites HANDOFF section 7 listed.
 10. **Tests:** 1,099 pass. They start the whole app on fakes: first launch, returning person, the explanation, ads order, fatal fallback, lifecycle, memory pressure, boot failure, and navigation across Live, Cameras, Settings, Help, discovery, fullscreen and edit.
 
 **Not yet proven:** everything on a device. This batch produces the first APK of the real app (checkpoint CP2).
+
+## 29 Dec 2026: CP2 feedback, change batch N1-N4, website
+
+- CP2 (first real APK) feedback led to N1-N4. N1 done: Live is home (Sora wordmark, Help/Cameras/Settings icons, second row), bottom bar removed, Cameras/Settings are pushed screens with a back arrow only, video released while covered.
+- N2 (to do): Find cameras button on the add form; Same Wi-Fi and Away from home links; pasted address stays visible with password masked; Test connection secondary; "Try a sample" from a data file, hidden when empty.
+- N3 (to do): tile long-press menu (Refresh, Fullscreen, Edit, Delete with warning); refresh all (6th icon); occasional hint; Connecting/Paused/Offline; 20 s first-picture timeout; whole picture, tiles fill space; all visible tiles play with a limit setting; banner sizing. First find why 9 MJPEG tiles played: the planner counts each as 1 decoder.
+- N4 (to do): drag reorder from a handle (buttons stay); replay introduction in Settings; profile APK mode; Help spacing check.
+- Help: the title "Same Wi-Fi" stays; its sub-line is "Set up on your home network". Cards, headers, icons unchanged.
+- Samples: no third-party cameras in the app. Owner chose a still test picture on our own site (website/sample/snapshot.jpg).
+- Website (part of P7C, brought forward): static Cloudflare Worker from website/ via wrangler.jsonc. No API token needed. Includes privacy, terms, support, config/flags.json.
+- After the site URL is known: set the flags URL, add Privacy/Terms/Support rows, wire the sample. Snapshot cameras build http:// only and reject https, so verify plain HTTP on the site or add https support.

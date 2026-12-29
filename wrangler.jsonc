@@ -1,0 +1,8 @@
+{
+  // Static site only: Cloudflare serves the website/ folder. No server code.
+  "name": "roehens",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./website" },
+  "workers_dev": true,
+  "preview_urls": false
+}

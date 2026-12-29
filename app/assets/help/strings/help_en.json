@@ -32,7 +32,7 @@
   "article.lan_setup.step.network.text": "Connect this phone and the camera to the same router. Wi-Fi and a network cable both work, as long as they are on the same home network.",
   "article.lan_setup.step.reserve.callout": "A camera whose address changes stops working in Roehens until you update the address.",
   "article.lan_setup.step.reserve.text": "In your router, give the camera a fixed address. This is often called address reservation or static DHCP. The camera then keeps the same address after a restart.",
-  "article.lan_setup.summary": "Set up a camera on your home network.",
+  "article.lan_setup.summary": "Set up on your home network",
   "article.lan_setup.title": "Same Wi-Fi",
   "article.port_security.step.passwords.text": "Change the default password of the camera and of the router. Use a long, unique password.",
   "article.port_security.step.scope.text": "Forward only the RTSP port. Do not forward the camera's web admin page or its ONVIF port, and turn off UPnP in the router so nothing opens ports by itself.",

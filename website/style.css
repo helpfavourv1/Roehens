@@ -1,0 +1,19 @@
+@font-face{font-family:Sora;src:url(fonts/Sora.ttf);font-weight:100 800;font-display:swap}
+:root{color-scheme:dark light;--bg:#0A0C0F;--panel:#11141A;--line:#232933;--text:#EDF0F4;--soft:#A4ADBA;--accent:#5B9DFF}
+@media (prefers-color-scheme:light){:root{--bg:#F4F6F9;--panel:#FFFFFF;--line:#DCE1E8;--text:#10141A;--soft:#465060;--accent:#2F6CDD}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Roboto,sans-serif}
+.page{max-width:44rem;margin:0 auto;padding:0 1.25rem 3rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.brand{font:700 1.35rem Sora,system-ui,sans-serif;color:var(--text);text-decoration:none}
+nav{display:flex;gap:1.25rem}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1{font:700 2rem/1.2 Sora,system-ui,sans-serif;margin:2.5rem 0 1rem}
+h2{font:600 1.15rem/1.3 Sora,system-ui,sans-serif;margin:2rem 0 .5rem}
+p,li{color:var(--soft)}
+strong{color:var(--text)}
+figure{margin:2rem 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:.75rem 1rem;color:var(--soft);font-size:.875rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--soft)}

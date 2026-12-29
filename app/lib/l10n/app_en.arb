@@ -1224,7 +1224,7 @@
   "@helpHubSameWifiTitle": {
     "description": "Hub card."
   },
-  "helpHubSameWifiBody": "Set up a camera on your home network.",
+  "helpHubSameWifiBody": "Set up on your home network",
   "@helpHubSameWifiBody": {
     "description": "Hub card text."
   },

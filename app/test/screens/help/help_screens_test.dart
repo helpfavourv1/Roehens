@@ -88,7 +88,7 @@ void main() {
       findsNothing,
     );
     expect(find.text('Check this phone, a name or a port.'), findsNothing);
-    expect(find.text('Set up a camera on your home network.'), findsWidgets);
+    expect(find.text('Set up on your home network'), findsWidgets);
   });
 
   testWidgets('article: steps, a copy block and an in-app button', (
