@@ -742,6 +742,12 @@ abstract class AppLocalizations {
   /// **'TCP'**
   String get transportTcp;
 
+  /// Label of the HTTPS switch for MJPEG and snapshot cameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Use HTTPS'**
+  String get editHttps;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:

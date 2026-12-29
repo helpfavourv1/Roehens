@@ -397,6 +397,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transportTcp => 'TCP';
 
   @override
+  String get editHttps => 'Use HTTPS';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override
