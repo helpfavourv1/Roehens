@@ -400,6 +400,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editHttps => 'Use HTTPS';
 
   @override
+  String get editSampleTitle => 'Try a sample camera';
+
+  @override
+  String get editSampleHelp =>
+      'Tap one to fill the form, then test the connection and save.';
+
+  @override
+  String get editSampleStream => 'Sample video';
+
+  @override
+  String get editSampleSnapshot => 'Sample snapshot';
+
+  @override
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms of use';
+
+  @override
+  String get settingsSupport => 'Support website';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override

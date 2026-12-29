@@ -748,6 +748,48 @@ abstract class AppLocalizations {
   /// **'Use HTTPS'**
   String get editHttps;
 
+  /// Heading of the sample cameras on the Add camera form.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample camera'**
+  String get editSampleTitle;
+
+  /// Note under the sample cameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one to fill the form, then test the connection and save.'**
+  String get editSampleHelp;
+
+  /// Sample MJPEG camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample video'**
+  String get editSampleStream;
+
+  /// Sample snapshot camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample snapshot'**
+  String get editSampleSnapshot;
+
+  /// Opens the privacy policy web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// Opens the terms web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTerms;
+
+  /// Opens the support web page.
+  ///
+  /// In en, this message translates to:
+  /// **'Support website'**
+  String get settingsSupport;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:
