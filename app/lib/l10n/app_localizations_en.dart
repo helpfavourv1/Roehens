@@ -977,7 +977,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpHubSameWifiTitle => 'Same Wi-Fi';
 
   @override
-  String get helpHubSameWifiBody => 'Set up a camera on your home network.';
+  String get helpHubSameWifiBody => 'Set up on your home network';
 
   @override
   String get helpHubAwayTitle => 'Away from home';

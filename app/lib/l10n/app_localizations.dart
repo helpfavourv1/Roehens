@@ -1753,7 +1753,7 @@ abstract class AppLocalizations {
   /// Hub card text.
   ///
   /// In en, this message translates to:
-  /// **'Set up a camera on your home network.'**
+  /// **'Set up on your home network'**
   String get helpHubSameWifiBody;
 
   /// Hub card.
