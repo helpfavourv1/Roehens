@@ -1,4 +1,5 @@
 import 'package:roehens/platform/storage/migrations/m001_initial_schema.dart';
+import 'package:roehens/platform/storage/migrations/m002_camera_secure.dart';
 import 'package:roehens/platform/storage/migrations/migration.dart';
 
 /// The ordered list of migrations. Later releases append to [standard].
@@ -18,7 +19,7 @@ class MigrationRegistry {
 
   /// Every migration of the shipped schema.
   factory MigrationRegistry.standard() {
-    return MigrationRegistry(const <Migration>[M001InitialSchema()]);
+    return MigrationRegistry(const <Migration>[M001InitialSchema(), M002CameraSecure()]);
   }
 
   final List<Migration> _migrations;

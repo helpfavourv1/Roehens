@@ -93,6 +93,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
   final ValueNotifier<StreamTransport> _transport =
       ValueNotifier<StreamTransport>(StreamTransport.auto);
   final ValueNotifier<bool> _onvif = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _secure = ValueNotifier<bool>(false);
   final ValueNotifier<String?> _brandId = ValueNotifier<String?>(null);
   final ValueNotifier<Map<CameraFormField, CameraFormIssue>> _issues =
       ValueNotifier<Map<CameraFormField, CameraFormIssue>>(
@@ -147,6 +148,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
       _protocol,
       _transport,
       _onvif,
+      _secure,
       _brandId,
       _issues,
       _addressBad,
@@ -184,6 +186,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     _protocol.value = values.protocol;
     _transport.value = values.transport;
     _onvif.value = values.onvifEnabled;
+    _secure.value = values.secure;
     _brandId.value = values.brandId;
   }
 
@@ -199,6 +202,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
       subPath: _sub.text,
       transport: _transport.value,
       onvifEnabled: _onvif.value,
+      secure: _secure.value,
       onvifPort: _onvifPort.text,
       brandId: _brandId.value,
       modelHint: _model.text,
@@ -240,6 +244,11 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
 
   void _setProtocol(StreamProtocol protocol) {
     _show(CameraForm.applyProtocol(_collect(), protocol));
+    _clearTest();
+  }
+
+  void _setSecure(bool secure) {
+    _show(CameraForm.applySecure(_collect(), secure));
     _clearTest();
   }
 
@@ -456,6 +465,35 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
                           );
                         },
                   ),
+                ),
+                ListenableBuilder(
+                  listenable: Listenable.merge(<Listenable>[
+                    _protocol,
+                    _secure,
+                  ]),
+                  builder: (BuildContext context, Widget? _) {
+                    if (_protocol.value == StreamProtocol.rtsp) {
+                      return const SizedBox.shrink();
+                    }
+                    final bool on = _secure.value;
+                    return Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
+                      child: AppSection(
+                        children: <Widget>[
+                          AppListRow(
+                            title: l10n.editHttps,
+                            showChevron: false,
+                            trailing: AppSwitch(
+                              value: on,
+                              semanticLabel: l10n.editHttps,
+                              onChanged: _setSecure,
+                            ),
+                            onTap: () => _setSecure(!on),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
                 _gap(),
                 AppTextField(

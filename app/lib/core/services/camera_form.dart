@@ -17,6 +17,7 @@ class CameraFormValues {
     this.mainPath = '',
     this.subPath = '',
     this.transport = StreamTransport.auto,
+    this.secure = false,
     this.onvifEnabled = false,
     this.onvifPort = '',
     this.brandId,
@@ -38,6 +39,7 @@ class CameraFormValues {
       mainPath: camera.mainPath,
       subPath: camera.subPath ?? '',
       transport: camera.transport,
+      secure: camera.secure,
       onvifEnabled: camera.onvifEnabled,
       onvifPort: camera.onvifPort == null ? '' : '${camera.onvifPort}',
       brandId: camera.brandId,
@@ -54,6 +56,7 @@ class CameraFormValues {
   final String mainPath;
   final String subPath;
   final StreamTransport transport;
+  final bool secure;
   final bool onvifEnabled;
   final String onvifPort;
   final String? brandId;
@@ -69,6 +72,7 @@ class CameraFormValues {
     String? mainPath,
     String? subPath,
     StreamTransport? transport,
+    bool? secure,
     bool? onvifEnabled,
     String? onvifPort,
     String? brandId,
@@ -84,6 +88,7 @@ class CameraFormValues {
       mainPath: mainPath ?? this.mainPath,
       subPath: subPath ?? this.subPath,
       transport: transport ?? this.transport,
+      secure: secure ?? this.secure,
       onvifEnabled: onvifEnabled ?? this.onvifEnabled,
       onvifPort: onvifPort ?? this.onvifPort,
       brandId: brandId ?? this.brandId,
@@ -107,8 +112,28 @@ class CameraForm {
   static const int defaultRtspPort = 554;
   static const int defaultHttpPort = 80;
 
-  static int defaultPortFor(StreamProtocol protocol) {
-    return protocol == StreamProtocol.rtsp ? defaultRtspPort : defaultHttpPort;
+  static const int defaultHttpsPort = 443;
+
+  static int defaultPortFor(StreamProtocol protocol, {bool secure = false}) {
+    if (protocol == StreamProtocol.rtsp) {
+      return defaultRtspPort;
+    }
+    return secure ? defaultHttpsPort : defaultHttpPort;
+  }
+
+  /// Turning HTTPS on or off moves a default port with it, but never
+  /// overwrites a port the person chose.
+  static CameraFormValues applySecure(CameraFormValues values, bool secure) {
+    final String port = values.port.trim();
+    final bool onDefault =
+        port.isEmpty ||
+        port == '${defaultPortFor(values.protocol, secure: values.secure)}';
+    return values.copyWith(
+      secure: secure,
+      port: onDefault
+          ? '${defaultPortFor(values.protocol, secure: secure)}'
+          : values.port,
+    );
   }
 
   /// Problems with [values], by field. Empty when the form can be saved.
@@ -160,6 +185,7 @@ class CameraForm {
       mainPath: UrlBuilder.normalizePath(values.mainPath),
       subPath: sub.isEmpty ? null : UrlBuilder.normalizePath(sub),
       transport: values.transport,
+      secure: values.protocol != StreamProtocol.rtsp && values.secure,
       brandId: values.brandId,
       modelHint: model.isEmpty ? null : model,
       onvifEnabled: values.onvifEnabled,
@@ -198,6 +224,7 @@ class CameraForm {
       protocol: address.protocol,
       host: address.host,
       port: '${address.port}',
+      secure: address.secure,
       mainPath: address.path,
       username: address.username ?? values.username,
       password: address.password ?? values.password,
@@ -215,10 +242,15 @@ class CameraForm {
     }
     final bool onDefault =
         values.port.trim().isEmpty ||
-        values.port.trim() == '${defaultPortFor(values.protocol)}';
+        values.port.trim() ==
+            '${defaultPortFor(values.protocol, secure: values.secure)}';
+    final bool secure = protocol != StreamProtocol.rtsp && values.secure;
     return values.copyWith(
       protocol: protocol,
-      port: onDefault ? '${defaultPortFor(protocol)}' : values.port,
+      secure: secure,
+      port: onDefault
+          ? '${defaultPortFor(protocol, secure: secure)}'
+          : values.port,
     );
   }
 

@@ -1,6 +1,7 @@
 {
-  // Static site only: Cloudflare serves the website/ folder. No server code.
+  // website/ is served as static files. worker/ only runs for the sample camera.
   "name": "roehens",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./website" },
   "workers_dev": true,

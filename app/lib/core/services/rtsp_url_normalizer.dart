@@ -13,6 +13,7 @@ class ParsedStreamAddress {
     this.username,
     this.password,
     this.schemeAssumed = false,
+    this.secure = false,
   });
 
   final StreamProtocol protocol;
@@ -29,6 +30,9 @@ class ParsedStreamAddress {
 
   /// The text had no scheme, so `rtsp://` was assumed.
   final bool schemeAssumed;
+
+  /// The address was `https://`.
+  final bool secure;
 }
 
 /// Understands what people paste into the address field: full RTSP and HTTP
@@ -58,13 +62,13 @@ class RtspUrlNormalizer {
     }
 
     final String scheme = uri.scheme.toLowerCase();
-    if (scheme == 'rtsps' || scheme == 'https') {
+    if (scheme == 'rtsps') {
       return _error(
         ErrorClass.unsupportedMedia,
         'encrypted addresses are not supported',
       );
     }
-    if (scheme != 'rtsp' && scheme != 'http') {
+    if (scheme != 'rtsp' && scheme != 'http' && scheme != 'https') {
       return _error(
         ErrorClass.unsupportedMedia,
         'unknown address type "$scheme"',
@@ -79,7 +83,7 @@ class RtspUrlNormalizer {
     }
 
     final bool isRtsp = scheme == 'rtsp';
-    final int port = uri.hasPort ? uri.port : (isRtsp ? 554 : 80);
+    final int port = uri.hasPort ? uri.port : (isRtsp ? 554 : (scheme == 'https' ? 443 : 80));
     if (port < 1 || port > 65535) {
       return _error(ErrorClass.pathNotFound, 'port is out of range');
     }
@@ -108,6 +112,7 @@ class RtspUrlNormalizer {
         username: username,
         password: password,
         schemeAssumed: assumed,
+        secure: scheme == 'https',
       ),
     );
   }

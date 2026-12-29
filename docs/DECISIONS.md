@@ -280,3 +280,8 @@ Also done first, as the prerequisites HANDOFF section 7 listed.
 - Samples: no third-party cameras in the app. Owner chose a still test picture on our own site (website/sample/snapshot.jpg).
 - Website (part of P7C, brought forward): static Cloudflare Worker from website/ via wrangler.jsonc. No API token needed. Includes privacy, terms, support, config/flags.json.
 - After the site URL is known: set the flags URL, add Privacy/Terms/Support rows, wire the sample. Snapshot cameras build http:// only and reject https, so verify plain HTTP on the site or add https support.
+
+## 29 Dec 2026 (later): HTTPS and the moving sample camera
+- MJPEG and snapshot cameras accept https:// (Camera.secure, migration m002_camera_secure; R2's event migration becomes m003). Valid certificates only: self-signed trust is not built yet.
+- rtsps:// is still rejected. The Android libmpv default flavor enables tls, so it may work; untested, and the RTSP probe has no TLS yet.
+- Sample camera: worker/ serves /sample/stream.mjpg (MJPEG, 4 fps, ends after 60 s) and /sample/snapshot.jpg. Free-plan CPU fit must be confirmed on the deployed site. No RTSP sample: Workers cannot serve RTSP.

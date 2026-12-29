@@ -74,7 +74,9 @@ class UrlBuilder {
         : raw.substring(question + 1);
     try {
       return Uri(
-        scheme: camera.protocol == StreamProtocol.rtsp ? 'rtsp' : 'http',
+        scheme: camera.protocol == StreamProtocol.rtsp
+            ? 'rtsp'
+            : (camera.secure ? 'https' : 'http'),
         host: host,
         port: camera.port,
         path: path,

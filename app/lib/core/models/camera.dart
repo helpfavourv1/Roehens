@@ -19,6 +19,7 @@ class Camera {
     required this.updatedAt,
     this.subPath,
     this.transport = StreamTransport.auto,
+    this.secure = false,
     this.brandId,
     this.modelHint,
     this.onvifEnabled = false,
@@ -33,6 +34,7 @@ class Camera {
       protocol: StreamProtocol.values.byName(json['protocol']! as String),
       host: json['host']! as String,
       port: json['port']! as int,
+      secure: json['secure'] as bool? ?? false,
       mainPath: json['mainPath']! as String,
       subPath: json['subPath'] as String?,
       transport: transportName == null
@@ -65,6 +67,9 @@ class Camera {
   final String mainPath;
   final String? subPath;
   final StreamTransport transport;
+
+  /// MJPEG and snapshot cameras reached over HTTPS.
+  final bool secure;
   final String? brandId;
   final String? modelHint;
   final bool onvifEnabled;
@@ -86,6 +91,7 @@ class Camera {
       'mainPath': mainPath,
       'subPath': subPath,
       'transport': transport.name,
+      'secure': secure,
       'brandId': brandId,
       'modelHint': modelHint,
       'onvifEnabled': onvifEnabled,
@@ -105,6 +111,7 @@ class Camera {
     String? mainPath,
     Object? subPath = _unset,
     StreamTransport? transport,
+    bool? secure,
     Object? brandId = _unset,
     Object? modelHint = _unset,
     bool? onvifEnabled,
@@ -122,6 +129,7 @@ class Camera {
       mainPath: mainPath ?? this.mainPath,
       subPath: identical(subPath, _unset) ? this.subPath : subPath as String?,
       transport: transport ?? this.transport,
+      secure: secure ?? this.secure,
       brandId: identical(brandId, _unset) ? this.brandId : brandId as String?,
       modelHint: identical(modelHint, _unset)
           ? this.modelHint
@@ -147,6 +155,7 @@ class Camera {
         other.mainPath == mainPath &&
         other.subPath == subPath &&
         other.transport == transport &&
+        other.secure == secure &&
         other.brandId == brandId &&
         other.modelHint == modelHint &&
         other.onvifEnabled == onvifEnabled &&
@@ -166,6 +175,7 @@ class Camera {
     mainPath,
     subPath,
     transport,
+    secure,
     brandId,
     modelHint,
     onvifEnabled,

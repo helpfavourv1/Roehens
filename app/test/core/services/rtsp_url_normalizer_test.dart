@@ -133,7 +133,7 @@ void main() {
 
     test('encrypted schemes are not supported', () {
       expect(errorOf('rtsps://cam/s'), ErrorClass.unsupportedMedia);
-      expect(errorOf('https://cam/s'), ErrorClass.unsupportedMedia);
+      expect(errorOf('rtsps://cam/s'), ErrorClass.unsupportedMedia);
     });
 
     test('other schemes are not supported', () {
