@@ -3,7 +3,9 @@ import 'package:roehens/core/services/camera_form.dart';
 
 void main() {
   // Built from parts so no address with a password is written in the repo.
-  String address(String login) => 'rtsp://$login' 'cam.local:554/live';
+  String address(String login) =>
+      'rtsp://$login'
+      'cam.local:554/live';
 
   test('only the password is replaced', () {
     expect(

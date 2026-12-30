@@ -63,9 +63,8 @@ class AppRoutes {
         onOpenSameWifi: () => unawaited(
           openHelpArticle(context, 'lan_setup', helpActions(context)),
         ),
-        onOpenAway: () => unawaited(
-          openRemoteAccessWizard(context, helpActions(context)),
-        ),
+        onOpenAway: () =>
+            unawaited(openRemoteAccessWizard(context, helpActions(context))),
       );
     });
   }
