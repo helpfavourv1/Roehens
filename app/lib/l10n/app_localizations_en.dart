@@ -468,6 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Limit live tiles to what this phone handles well';
 
   @override
+  String get settingsReplayIntro => 'Show the introduction again';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override

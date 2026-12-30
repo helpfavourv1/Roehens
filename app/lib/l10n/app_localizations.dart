@@ -874,6 +874,12 @@ abstract class AppLocalizations {
   /// **'Limit live tiles to what this phone handles well'**
   String get settingsLimitTiles;
 
+  /// Opens the first-run pages again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the introduction again'**
+  String get settingsReplayIntro;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:
