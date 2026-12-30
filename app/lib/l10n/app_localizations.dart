@@ -790,6 +790,12 @@ abstract class AppLocalizations {
   /// **'Support website'**
   String get settingsSupport;
 
+  /// Button on the Add camera form that opens discovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Find cameras on my network'**
+  String get editFindCameras;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:

@@ -422,6 +422,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSupport => 'Support website';
 
   @override
+  String get editFindCameras => 'Find cameras on my network';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override
