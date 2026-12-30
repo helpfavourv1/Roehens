@@ -176,10 +176,7 @@ class _OrderRow extends StatelessWidget {
       onWillAcceptWithDetails: (DragTargetDetails<int> d) => d.data != index,
       onAcceptWithDetails: (DragTargetDetails<int> d) => onMove(d.data, index),
       builder: (BuildContext target, List<int?> over, List<dynamic> _) {
-        return Opacity(
-          opacity: over.isEmpty ? 1 : 0.5,
-          child: _row(target),
-        );
+        return Opacity(opacity: over.isEmpty ? 1 : 0.5, child: _row(target));
       },
     );
   }
