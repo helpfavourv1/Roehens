@@ -26,9 +26,12 @@ class PooledSession {
     required this.session,
     required this._policy,
     required this._clock,
+    required this.firstPictureTimeout,
     required this._mapper,
     this._logger,
   });
+
+  final Duration firstPictureTimeout;
 
   final String key;
   final PlayerSource source;
@@ -63,7 +66,7 @@ class PooledSession {
     }
     // A stream that never shows a picture counts as failed.
     _firstPicture?.cancel();
-    _firstPicture = Timer(Limits.firstPictureTimeout, () {
+    _firstPicture = Timer(firstPictureTimeout, () {
       if (!_disposed && session.state.value is! PlayerPlaying) {
         _handleError(
           const AppError(
@@ -157,6 +160,9 @@ class PooledSession {
 /// Owns every playback session (specification D3). A session exists only while
 /// the screen wants it; disposal is deterministic.
 class PlayerPool {
+  /// How long a stream may take to show its first picture.
+  final Duration firstPictureTimeout;
+
   PlayerPool({
     required this.sessionFactory,
     ReconnectPolicy Function()? policyFactory,
@@ -164,6 +170,7 @@ class PlayerPool {
     this.clock = const SystemClock(),
     this.logger,
     this.mapper = const ErrorMapper(),
+    this.firstPictureTimeout = Limits.firstPictureTimeout,
   }) : _policyFactory = policyFactory ?? ReconnectPolicy.new;
 
   final SessionFactory sessionFactory;
@@ -223,6 +230,7 @@ class PlayerPool {
     final PooledSession pooled;
     try {
       pooled = PooledSession._(
+        firstPictureTimeout: firstPictureTimeout,
         key: key,
         source: source,
         session: sessionFactory(source.protocol),
