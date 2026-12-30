@@ -12,6 +12,11 @@ on:
         description: Dart entrypoint
         required: true
         default: lib/main.dart
+      mode:
+        description: debug, or profile to judge real speed
+        type: choice
+        options: [debug, profile]
+        default: debug
       abi:
         description: Target platform (android-arm64 for a phone, android-arm,android-arm64,android-x64 for all)
         required: true
@@ -55,7 +60,7 @@ jobs:
         working-directory: app
         run: flutter pub get 2>&1 | tail -3 | tee -a "$LOG"
 
-      - name: Build debug APK
+      - name: Build APK
         working-directory: app
         env:
           SPIKE_RTSP_URL: ${{ secrets.SPIKE_RTSP_URL }}
@@ -63,7 +68,7 @@ jobs:
           SPIKE_EXTRA_URLS: ${{ secrets.SPIKE_EXTRA_URLS }}
         run: |
           echo "== build ${{ inputs.entrypoint }} (${{ inputs.abi }})" | tee -a "$LOG"
-          flutter build apk --debug \
+          flutter build apk --${{ inputs.mode }} \
             -t "${{ inputs.entrypoint }}" \
             --target-platform "${{ inputs.abi }}" \
             --dart-define=SPIKE_RTSP_URL="$SPIKE_RTSP_URL" \
@@ -74,8 +79,8 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: roehens-debug-apk
-          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          name: roehens-${{ inputs.mode }}-apk
+          path: app/build/app/outputs/flutter-apk/app-${{ inputs.mode }}.apk
           retention-days: 7
 
       - name: Publish log

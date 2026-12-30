@@ -583,6 +583,10 @@
   "@settingsLimitTiles": {
     "description": "settingsLimitTiles"
   },
+  "settingsReplayIntro": "Show the introduction again",
+  "@settingsReplayIntro": {
+    "description": "Opens the first-run pages again."
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

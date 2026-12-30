@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:roehens/ui/tokens/size_tokens.dart';
+import 'package:roehens/ui/icons/app_icon.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/constants/limits.dart';
@@ -168,6 +170,21 @@ class _OrderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The whole row accepts a drop; only the handle starts a drag, so
+    // scrolling past a row can never move it.
+    return DragTarget<int>(
+      onWillAcceptWithDetails: (DragTargetDetails<int> d) => d.data != index,
+      onAcceptWithDetails: (DragTargetDetails<int> d) => onMove(d.data, index),
+      builder: (BuildContext target, List<int?> over, List<dynamic> _) {
+        return Opacity(
+          opacity: over.isEmpty ? 1 : 0.5,
+          child: _row(target),
+        );
+      },
+    );
+  }
+
+  Widget _row(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return AppListRow(
       title: camera.name,
@@ -186,8 +203,66 @@ class _OrderRow extends StatelessWidget {
             semanticLabel: l10n.layoutMoveDown(camera.name),
             onPressed: index == last ? null : () => onMove(index, index + 1),
           ),
+          _DragHandle(index: index, name: camera.name),
         ],
       ),
+    );
+  }
+}
+
+/// Drags its row. The list scrolls when the drag nears an edge.
+class _DragHandle extends StatefulWidget {
+  const _DragHandle({required this.index, required this.name});
+
+  final int index;
+  final String name;
+
+  @override
+  State<_DragHandle> createState() => _DragHandleState();
+}
+
+class _DragHandleState extends State<_DragHandle> {
+  EdgeDraggingAutoScroller? _scroller;
+
+  void _scrollNear(Offset position) {
+    final ScrollableState? scrollable = Scrollable.maybeOf(context);
+    if (scrollable == null) {
+      return;
+    }
+    _scroller ??= EdgeDraggingAutoScroller(scrollable, velocityScalar: 20);
+    _scroller!.startAutoScrollIfNecessary(
+      Rect.fromCircle(center: position, radius: AppSizes.touchTarget),
+    );
+  }
+
+  void _stop() {
+    _scroller?.stopAutoScroll();
+    _scroller = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget handle = SizedBox.square(
+      dimension: AppSizes.touchTarget,
+      child: Center(
+        child: AppIcon(
+          AppIconName.menu,
+          size: AppSizes.iconRowTrailing,
+          color: context.colors.textTertiary,
+        ),
+      ),
+    );
+    return Draggable<int>(
+      data: widget.index,
+      axis: Axis.vertical,
+      onDragUpdate: (DragUpdateDetails d) => _scrollNear(d.globalPosition),
+      onDragEnd: (DraggableDetails _) => _stop(),
+      feedback: Text(
+        widget.name,
+        style: context.type.callout.copyWith(color: context.colors.accent),
+      ),
+      // The up and down buttons are the path for screen readers.
+      child: ExcludeSemantics(child: handle),
     );
   }
 }

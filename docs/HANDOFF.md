@@ -177,3 +177,6 @@ Find cameras button and Same Wi-Fi / Away from home chips on the add form; paste
 ## N3 (29 Dec 2026)
 - Why tiles past the limit looked live: snapshot cameras cost no decoder and held MJPEG tiles refresh a still every 5 s (from code; not matched to the screenshots).
 - Tile press-and-hold menu, refresh all (row icon), occasional tip, Connecting/Paused words, 20 s first-picture timeout, tiles 16:9 to 4:3 with the whole picture, all visible tiles play by default (Settings can limit), message under memory pressure, surface colour behind the banner (needs a device check).
+
+## N4 (29 Dec 2026)
+Drag to reorder from a handle (buttons stay), "Show the introduction again" in Settings, debug/profile choice on android_debug (profile build not yet run). Help lists already have bottom padding; unchanged. Next: verification (emulator tests on the real app, tile menu and timeout tests, emulator_check, full_check).

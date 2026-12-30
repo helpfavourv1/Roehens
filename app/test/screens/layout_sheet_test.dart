@@ -69,4 +69,26 @@ void main() {
     await settle(tester, milliseconds: 300);
     expect(h.app.layout.value.autoCycleSeconds, isNull);
   });
+
+  testWidgets('dragging a handle onto a row moves the camera there', (
+    WidgetTester tester,
+  ) async {
+    final ScreenHarness h = await open(tester);
+    final Finder handles = find.byWidgetPredicate(
+      (Widget w) => w is Draggable<int>,
+    );
+    expect(handles, findsNWidgets(3));
+
+    final Offset from = tester.getCenter(handles.at(2));
+    final Offset to = tester.getCenter(find.text('Cam 0'));
+    final TestGesture gesture = await tester.startGesture(from);
+    await gesture.moveBy(const Offset(0, -30));
+    await tester.pump();
+    await gesture.moveTo(Offset(from.dx, to.dy));
+    await tester.pump();
+    await gesture.up();
+    await settle(tester, milliseconds: 300);
+
+    expect(h.app.layout.value.cameraIds, <String>['c2', 'c0', 'c1']);
+  });
 }

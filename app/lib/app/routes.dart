@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:roehens/screens/onboarding_screen.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/models/camera.dart';
 import 'package:roehens/core/models/discovery_result.dart';
@@ -142,6 +143,20 @@ class AppRoutes {
     );
   }
 
+  /// The first-run pages again. Finishing or skipping just closes them.
+  static Future<void> openIntroAgain(BuildContext context) {
+    return Navigator.of(context).push<void>(
+      AppPageRoute<void>(
+        reduceMotion: context.reduceMotion,
+        builder: (BuildContext route) => AppScaffold(
+          body: OnboardingScreen(
+            onFinished: () => Navigator.of(route).maybePop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   /// Settings, over Live.
   static Future<void> openSettings(BuildContext context) {
     return overLive<void>(
@@ -153,6 +168,7 @@ class AppRoutes {
             body: SettingsScreen(
               onBack: () => Navigator.of(route).maybePop(),
               onOpenHelp: () => unawaited(openHelpHub(route)),
+              onReplayIntro: () => unawaited(openIntroAgain(route)),
             ),
           ),
         ),
