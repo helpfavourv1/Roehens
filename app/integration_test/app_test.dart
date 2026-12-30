@@ -29,7 +29,19 @@ void main() {
       await binding.takeScreenshot(name);
     }
 
+    // Long forms build lazily: scroll until the control exists.
+    Future<void> reveal(Finder finder) async {
+      for (int i = 0; i < 20 && finder.evaluate().isEmpty; i++) {
+        final Finder lists = find.byWidgetPredicate(
+          (Widget w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        );
+        await tester.drag(lists.last, const Offset(0, -250));
+        await wait();
+      }
+    }
+
     Future<void> tap(Finder finder) async {
+      await reveal(finder);
       await tester.ensureVisible(finder.first);
       await wait();
       await tester.tap(finder.first);
@@ -54,7 +66,7 @@ void main() {
       await shot('52_form_$sample');
       await tap(find.text('Test connection'));
       await wait(8);
-      await tester.ensureVisible(find.text('Test again'));
+      await reveal(find.text('Test again'));
       await shot('53_tested_$sample');
       await tap(find.text('Save'));
       await wait(4);
