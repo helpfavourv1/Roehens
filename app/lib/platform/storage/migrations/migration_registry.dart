@@ -22,7 +22,8 @@ class MigrationRegistry {
   factory MigrationRegistry.standard() {
     return MigrationRegistry(const <Migration>[
       M001InitialSchema(),
-      M002CameraSecure(), M003CameraCertPin(),
+      M002CameraSecure(),
+      M003CameraCertPin(),
     ]);
   }
 

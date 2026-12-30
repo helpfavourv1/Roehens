@@ -27,7 +27,8 @@ class CertificateTrust {
   /// The fingerprint last refused at this address, or null.
   String? refused(String host, int port) => _refused[_key(host, port)];
 
-  void forgetRefused(String host, int port) => _refused.remove(_key(host, port));
+  void forgetRefused(String host, int port) =>
+      _refused.remove(_key(host, port));
 
   void clear() {
     _trusted.clear();

@@ -89,8 +89,9 @@ class MjpegClient {
   }
 
   HttpClient _newClient(CameraCredentials credentials) {
-    final HttpClient client = (_clientFactory()..badCertificateCallback = acceptTrustedCertificate)
-      ..connectionTimeout = connectTimeout;
+    final HttpClient client =
+        (_clientFactory()..badCertificateCallback = acceptTrustedCertificate)
+          ..connectionTimeout = connectTimeout;
     answerChallengeOnce(client, credentials);
     return client;
   }

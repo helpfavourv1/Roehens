@@ -63,7 +63,9 @@ class RtspUrlNormalizer {
 
     final String scheme = uri.scheme.toLowerCase();
     if (scheme != 'rtsp' &&
-        scheme != 'rtsps' && scheme != 'http' && scheme != 'https') {
+        scheme != 'rtsps' &&
+        scheme != 'http' &&
+        scheme != 'https') {
       return _error(
         ErrorClass.unsupportedMedia,
         'unknown address type "$scheme"',
