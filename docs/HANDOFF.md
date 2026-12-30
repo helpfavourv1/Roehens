@@ -166,3 +166,6 @@ Current: N1 done; website files added; N2, N3, N4 to do (see DECISIONS.md, last 
 
 ## Site live (29 Dec 2026)
 https://roehens.helpfavourv1.workers.dev. Sample stream verified from a GitHub runner: 240 frames in 60 s; snapshot OK. App wired: flags URL, sample cameras on Add camera, Privacy/Terms/Support rows. Email address appears on the Support page only.
+
+## N2 done (29 Dec 2026)
+Find cameras button and Same Wi-Fi / Away from home chips on the add form; pasted address stays with the password masked; Test connection is secondary; samples and https done earlier. CI: 1108 tests (commit 35c28df). Not seen on a device. Next: rtsps and self-signed certificates, then N3, N4, verification. APK only when the owner asks.

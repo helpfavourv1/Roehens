@@ -285,3 +285,6 @@ Also done first, as the prerequisites HANDOFF section 7 listed.
 - MJPEG and snapshot cameras accept https:// (Camera.secure, migration m002_camera_secure; R2's event migration becomes m003). Valid certificates only: self-signed trust is not built yet.
 - rtsps:// is still rejected. The Android libmpv default flavor enables tls, so it may work; untested, and the RTSP probe has no TLS yet.
 - Sample camera: worker/ serves /sample/stream.mjpg (MJPEG, 4 fps, ends after 60 s) and /sample/snapshot.jpg. Free-plan CPU fit must be confirmed on the deployed site. No RTSP sample: Workers cannot serve RTSP.
+
+## N2 done (29 Dec 2026)
+Find cameras button and Same Wi-Fi / Away from home chips on the add form; pasted address stays with the password masked; Test connection is secondary; samples and https done earlier. CI: 1108 tests (commit 35c28df). Not seen on a device. Next: rtsps and self-signed certificates, then N3, N4, verification. APK only when the owner asks.
