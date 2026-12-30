@@ -93,27 +93,28 @@ void main() {
     expect(creds.password, 's3cret');
   });
 
-  testWidgets('pasting a whole address fills the fields and masks the password', (
-    WidgetTester tester,
-  ) async {
-    await open(tester);
-    await tester.enterText(
-      find.byType(EditableText).first,
-      'rtsp://admin'
-      ':pw@10.0.0.7:8554/live/ch0',
-    );
-    await settle(tester, milliseconds: 300);
+  testWidgets(
+    'pasting a whole address fills the fields and masks the password',
+    (WidgetTester tester) async {
+      await open(tester);
+      await tester.enterText(
+        find.byType(EditableText).first,
+        'rtsp://admin'
+        ':pw@10.0.0.7:8554/live/ch0',
+      );
+      await settle(tester, milliseconds: 300);
 
-    expect(
-      editable(tester, 0).controller.text,
-      'rtsp://admin'
-      ':••••@10.0.0.7:8554/live/ch0',
-    );
-    expect(editable(tester, 2).controller.text, '10.0.0.7');
-    expect(editable(tester, 3).controller.text, '8554');
-    expect(editable(tester, 4).controller.text, 'admin');
-    expect(editable(tester, 6).controller.text, '/live/ch0');
-  });
+      expect(
+        editable(tester, 0).controller.text,
+        'rtsp://admin'
+        ':••••@10.0.0.7:8554/live/ch0',
+      );
+      expect(editable(tester, 2).controller.text, '10.0.0.7');
+      expect(editable(tester, 3).controller.text, '8554');
+      expect(editable(tester, 4).controller.text, 'admin');
+      expect(editable(tester, 6).controller.text, '/live/ch0');
+    },
+  );
 
   testWidgets('an address that makes no sense says so on submit', (
     WidgetTester tester,
