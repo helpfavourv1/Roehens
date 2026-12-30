@@ -93,7 +93,7 @@ void main() {
     expect(creds.password, 's3cret');
   });
 
-  testWidgets('pasting a whole address fills the fields and clears the box', (
+  testWidgets('pasting a whole address fills the fields and masks the password', (
     WidgetTester tester,
   ) async {
     await open(tester);
@@ -104,7 +104,11 @@ void main() {
     );
     await settle(tester, milliseconds: 300);
 
-    expect(editable(tester, 0).controller.text, isEmpty);
+    expect(
+      editable(tester, 0).controller.text,
+      'rtsp://admin'
+      ':••••@10.0.0.7:8554/live/ch0',
+    );
     expect(editable(tester, 2).controller.text, '10.0.0.7');
     expect(editable(tester, 3).controller.text, '8554');
     expect(editable(tester, 4).controller.text, 'admin');
