@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roehens/core/models/app_settings.dart';
 import 'package:roehens/app/live_sessions.dart';
 import 'package:roehens/core/constants/limits.dart';
 import 'package:roehens/core/models/camera.dart';
@@ -109,6 +110,12 @@ void main() {
     ];
     await boot(six, pageSize: 6);
     live.setViewingGrid(viewing: true);
+    // By default every visible tile plays.
+    await waitUntil(() => pool.keys.length == 6);
+
+    await live.settings.update(
+      (AppSettings s) => s.copyWith(limitLiveTiles: true),
+    );
     await waitUntil(() => pool.keys.length == Limits.phoneDecoderBudget);
 
     expect(live.plan.liveCount, Limits.phoneDecoderBudget);

@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roehens/ui/components/app_chip.dart';
 import 'package:roehens/ui/icons/app_icons.dart';
-import 'package:roehens/ui/tokens/size_tokens.dart';
 import 'package:roehens/widgets/camera_grid.dart';
 import 'package:roehens/widgets/grid_layout_picker.dart';
 
@@ -14,7 +13,7 @@ void main() {
   ];
 
   group('CameraGrid', () {
-    testWidgets('two by two: equal 16:9 tiles separated by the gutter', (
+    testWidgets('two by two: tiles grow to 4:3 in a tall space', (
       WidgetTester tester,
     ) async {
       await pumpApp(
@@ -30,10 +29,7 @@ void main() {
       final Rect third = tester.getRect(find.byKey(const Key('t2')));
 
       expect(first.width, 198);
-      expect(
-        first.width / first.height,
-        closeTo(AppSizes.tileAspectRatio, 0.01),
-      );
+      expect(first.width / first.height, closeTo(4 / 3, 0.01));
       expect(second.left - first.right, 4);
       expect(third.top - first.bottom, 4);
     });
