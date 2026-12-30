@@ -1,8 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:roehens/core/errors/result.dart';
 import 'package:roehens/core/services/certificate_trust.dart';
 import 'package:roehens/platform/network/mjpeg_client.dart';
 
@@ -34,8 +32,7 @@ void main() {
 
     final Uri uri = Uri.parse('https://127.0.0.1:${server.port}/s.jpg');
     CertificateTrust.shared.clear();
-    final Result<Uint8List> refused = await MjpegClient().snapshot(uri);
-    expect(refused.isOk, isFalse);
+    await expectLater(MjpegClient().fetchSnapshot(uri), throwsA(anything));
 
     final String? fingerprint = CertificateTrust.shared.refused(
       '127.0.0.1',
@@ -43,8 +40,7 @@ void main() {
     );
     expect(fingerprint, hasLength(64));
     CertificateTrust.shared.allow('127.0.0.1', server.port, fingerprint!);
-    final Result<Uint8List> accepted = await MjpegClient().snapshot(uri);
-    expect(accepted.isOk, isTrue);
+    expect(await MjpegClient().fetchSnapshot(uri), isNotEmpty);
     CertificateTrust.shared.clear();
   });
 }
