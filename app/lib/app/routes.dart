@@ -60,6 +60,12 @@ class AppRoutes {
         prefill: prefill,
         onOpenTroubleshooter: () =>
             unawaited(openTroubleshooter(context, helpActions(context))),
+        onOpenSameWifi: () => unawaited(
+          openHelpArticle(context, 'lan_setup', helpActions(context)),
+        ),
+        onOpenAway: () => unawaited(
+          openRemoteAccessWizard(context, helpActions(context)),
+        ),
       );
     });
   }

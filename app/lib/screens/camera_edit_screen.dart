@@ -17,6 +17,7 @@ import 'package:roehens/core/services/camera_form.dart';
 import 'package:roehens/core/services/rtsp_url_normalizer.dart';
 import 'package:roehens/l10n/app_localizations.dart';
 import 'package:roehens/screens/brand_picker_screen.dart';
+import 'package:roehens/screens/discovery_screen.dart';
 import 'package:roehens/screens/support/screen_labels.dart';
 import 'package:roehens/ui/components/app_button.dart';
 import 'package:roehens/ui/components/app_chip.dart';
@@ -42,6 +43,8 @@ Future<Camera?> openCameraEdit(
   Camera? camera,
   DiscoveryResult? prefill,
   VoidCallback? onOpenTroubleshooter,
+  VoidCallback? onOpenSameWifi,
+  VoidCallback? onOpenAway,
 }) {
   return Navigator.of(context).push<Camera>(
     AppPageRoute<Camera>(
@@ -50,6 +53,8 @@ Future<Camera?> openCameraEdit(
         camera: camera,
         prefill: prefill,
         onOpenTroubleshooter: onOpenTroubleshooter,
+        onOpenSameWifi: onOpenSameWifi,
+        onOpenAway: onOpenAway,
       ),
     ),
   );
@@ -63,6 +68,8 @@ class CameraEditScreen extends StatefulWidget {
     this.camera,
     this.prefill,
     this.onOpenTroubleshooter,
+    this.onOpenSameWifi,
+    this.onOpenAway,
   });
 
   /// The camera being edited; null adds a new one.
@@ -71,6 +78,10 @@ class CameraEditScreen extends StatefulWidget {
 
   /// Shown as a pill after a failed test, when the troubleshooter exists.
   final VoidCallback? onOpenTroubleshooter;
+
+  /// Help for a camera on this Wi-Fi, and for one away from home.
+  final VoidCallback? onOpenSameWifi;
+  final VoidCallback? onOpenAway;
 
   @override
   State<CameraEditScreen> createState() => _CameraEditScreenState();
@@ -110,6 +121,10 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
   bool _started = false;
   int _addressLength = 0;
 
+  /// The masked address left on screen, and the fields it described.
+  String? _shownAddress;
+  String _shownFields = '';
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -118,6 +133,17 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     }
     _started = true;
     _app = AppScope.of(context);
+    for (final Listenable field in <Listenable>[
+      _host,
+      _port,
+      _user,
+      _pass,
+      _main,
+      _protocol,
+      _secure,
+    ]) {
+      field.addListener(_dropStaleAddress);
+    }
     final Camera? existing = widget.camera;
     if (existing != null) {
       _show(CameraFormValues.fromCamera(existing, CameraCredentials.none));
@@ -220,18 +246,111 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
       _addressBad.value = false;
       return;
     }
-    final Result<ParsedStreamAddress> parsed = RtspUrlNormalizer.parse(text);
+    if (text == _shownAddress) {
+      return;
+    }
+    // A masked password is not a password: keep the one already saved.
+    final Result<ParsedStreamAddress> parsed = RtspUrlNormalizer.parse(
+      text.replaceFirst(':$addressDots@', '@'),
+    );
     final ParsedStreamAddress? address = parsed.valueOrNull;
     if (address == null) {
       _addressBad.value = submitted;
       return;
     }
     _addressBad.value = false;
-    _show(CameraForm.applyAddress(_collect(), address));
-    // The password now lives in its own field; it does not stay in this one.
-    _address.clear();
-    _addressLength = 0;
+    final CameraFormValues before = _collect();
+    CameraFormValues values = CameraForm.applyAddress(before, address);
+    if (text.contains(':$addressDots@')) {
+      values = values.copyWith(password: before.password);
+    }
+    _shownAddress = null;
+    _show(values);
+    // The address stays visible; its password shows only as dots.
+    final String masked = maskAddressPassword(text);
+    _address.text = masked;
+    _addressLength = masked.length;
+    _shownAddress = masked;
+    _shownFields = _fieldsNow();
     _clearTest();
+  }
+
+  String _fieldsNow() => <Object>[
+    _host.text,
+    _port.text,
+    _user.text,
+    _pass.text,
+    _main.text,
+    _protocol.value,
+    _secure.value,
+  ].join('\n');
+
+  /// Clears the address once another field no longer matches it.
+  void _dropStaleAddress() {
+    if (_shownAddress != null && _fieldsNow() != _shownFields) {
+      _shownAddress = null;
+      _address.clear();
+      _addressLength = 0;
+    }
+  }
+
+  /// Discovery from inside the form: the camera tapped fills this form.
+  void _findCameras() {
+    unawaited(
+      openDiscovery(
+        context,
+        onPick: (DiscoveryResult found) {
+          if (!mounted) {
+            return;
+          }
+          final CameraFormValues now = _collect();
+          final CameraFormValues values = CameraForm.fromDiscovery(found);
+          _show(
+            values.copyWith(
+              name: now.name.trim().isEmpty ? values.name : now.name,
+              username: now.username,
+              password: now.password,
+            ),
+          );
+          _clearTest();
+        },
+        onManual: () {},
+      ),
+    );
+  }
+
+  Widget _helpers(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        AppButton(
+          label: l10n.editFindCameras,
+          icon: AppIconName.scanNetwork,
+          kind: AppButtonKind.secondary,
+          expand: true,
+          onPressed: _findCameras,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: <Widget>[
+            if (widget.onOpenSameWifi != null)
+              AppChip(
+                label: l10n.helpHubSameWifiTitle,
+                icon: AppIconName.help,
+                onTap: widget.onOpenSameWifi,
+              ),
+            if (widget.onOpenAway != null)
+              AppChip(
+                label: l10n.helpHubAwayTitle,
+                icon: AppIconName.help,
+                onTap: widget.onOpenAway,
+              ),
+          ],
+        ),
+      ],
+    );
   }
 
   void _onAddressChanged(String text) {
@@ -371,6 +490,8 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
                   _samples(l10n),
                   _gap(),
                   _addressField(l10n),
+                  _helpers(l10n),
+                  _gap(),
                 ],
                 _cameraSection(l10n),
                 _signInSection(l10n),

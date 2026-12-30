@@ -333,3 +333,26 @@ class CameraForm {
 
   static String? _first(List<String> list) => list.isEmpty ? null : list.first;
 }
+
+/// What stands in for a password in an address left on screen.
+const String addressDots = '••••';
+
+/// [address] with the password in `user:password@` replaced by dots. The last
+/// `@` ends the login, so a password may itself contain one.
+String maskAddressPassword(String address) {
+  final int start = address.indexOf('://');
+  final int from = start < 0 ? 0 : start + 3;
+  final int slash = address.indexOf('/', from);
+  final int end = slash < 0 ? address.length : slash;
+  final int at = address.substring(from, end).lastIndexOf('@');
+  if (at < 0) {
+    return address;
+  }
+  final String login = address.substring(from, from + at);
+  final int colon = login.indexOf(':');
+  if (colon < 0) {
+    return address;
+  }
+  return '${address.substring(0, from + colon + 1)}$addressDots'
+      '${address.substring(from + at)}';
+}

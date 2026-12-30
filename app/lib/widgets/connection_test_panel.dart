@@ -180,9 +180,7 @@ class ConnectionTestPanel extends StatelessWidget {
               : labels.runAgain,
           onPressed: isRunning ? null : onRun,
           isLoading: isRunning,
-          kind: current == null
-              ? AppButtonKind.primary
-              : AppButtonKind.secondary,
+          kind: AppButtonKind.secondary,
           expand: true,
         ),
         if (failed &&
