@@ -425,6 +425,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editFindCameras => 'Find cameras on my network';
 
   @override
+  String get editRtsps => 'Use RTSPS (encrypted; identity not checked)';
+
+  @override
+  String get certUntrusted =>
+      'This camera\'s certificate isn\'t signed by a trusted authority. Trust it only if this is your camera. Its SHA-256 fingerprint:';
+
+  @override
+  String get certTrust => 'Trust this certificate';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override

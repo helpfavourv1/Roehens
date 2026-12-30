@@ -796,6 +796,24 @@ abstract class AppLocalizations {
   /// **'Find cameras on my network'**
   String get editFindCameras;
 
+  /// Switch for encrypted RTSP.
+  ///
+  /// In en, this message translates to:
+  /// **'Use RTSPS (encrypted; identity not checked)'**
+  String get editRtsps;
+
+  /// Shown after a test refused a certificate.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera\'s certificate isn\'t signed by a trusted authority. Trust it only if this is your camera. Its SHA-256 fingerprint:'**
+  String get certUntrusted;
+
+  /// Accepts the certificate shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this certificate'**
+  String get certTrust;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:
