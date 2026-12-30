@@ -127,9 +127,8 @@ class _HomeScreenState extends State<HomeScreen> {
       showTileMenu(
         context,
         camera: camera,
-        onFullscreen: () => unawaited(
-          openFullscreen(context, camera.id, fromLive: true),
-        ),
+        onFullscreen: () =>
+            unawaited(openFullscreen(context, camera.id, fromLive: true)),
         onEdit: () => widget.onEditCamera(camera),
       ),
     );

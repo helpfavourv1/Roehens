@@ -51,7 +51,8 @@ class AppSettings {
           json['autoCycleEnabled'] as bool? ?? defaults.autoCycleEnabled,
       autoCycleSeconds:
           json['autoCycleSeconds'] as int? ?? defaults.autoCycleSeconds,
-      limitLiveTiles: json['limitLiveTiles'] as bool? ?? defaults.limitLiveTiles,
+      limitLiveTiles:
+          json['limitLiveTiles'] as bool? ?? defaults.limitLiveTiles,
       longPressUses: json['longPressUses'] as int? ?? defaults.longPressUses,
       launches: json['launches'] as int? ?? defaults.launches,
       hintDay: json['hintDay'] as int? ?? defaults.hintDay,
