@@ -18,6 +18,7 @@ class CameraFormValues {
     this.subPath = '',
     this.transport = StreamTransport.auto,
     this.secure = false,
+    this.certPin = '',
     this.onvifEnabled = false,
     this.onvifPort = '',
     this.brandId,
@@ -40,6 +41,7 @@ class CameraFormValues {
       subPath: camera.subPath ?? '',
       transport: camera.transport,
       secure: camera.secure,
+      certPin: camera.certPin,
       onvifEnabled: camera.onvifEnabled,
       onvifPort: camera.onvifPort == null ? '' : '${camera.onvifPort}',
       brandId: camera.brandId,
@@ -57,6 +59,9 @@ class CameraFormValues {
   final String subPath;
   final StreamTransport transport;
   final bool secure;
+
+  /// SHA-256 of a self-signed certificate the person accepted.
+  final String certPin;
   final bool onvifEnabled;
   final String onvifPort;
   final String? brandId;
@@ -73,6 +78,7 @@ class CameraFormValues {
     String? subPath,
     StreamTransport? transport,
     bool? secure,
+    String? certPin,
     bool? onvifEnabled,
     String? onvifPort,
     String? brandId,
@@ -89,6 +95,7 @@ class CameraFormValues {
       subPath: subPath ?? this.subPath,
       transport: transport ?? this.transport,
       secure: secure ?? this.secure,
+      certPin: certPin ?? this.certPin,
       onvifEnabled: onvifEnabled ?? this.onvifEnabled,
       onvifPort: onvifPort ?? this.onvifPort,
       brandId: brandId ?? this.brandId,
@@ -113,10 +120,11 @@ class CameraForm {
   static const int defaultHttpPort = 80;
 
   static const int defaultHttpsPort = 443;
+  static const int defaultRtspsPort = 322;
 
   static int defaultPortFor(StreamProtocol protocol, {bool secure = false}) {
     if (protocol == StreamProtocol.rtsp) {
-      return defaultRtspPort;
+      return secure ? defaultRtspsPort : defaultRtspPort;
     }
     return secure ? defaultHttpsPort : defaultHttpPort;
   }
@@ -185,7 +193,8 @@ class CameraForm {
       mainPath: UrlBuilder.normalizePath(values.mainPath),
       subPath: sub.isEmpty ? null : UrlBuilder.normalizePath(sub),
       transport: values.transport,
-      secure: values.protocol != StreamProtocol.rtsp && values.secure,
+      secure: values.secure,
+      certPin: values.secure ? values.certPin : '',
       brandId: values.brandId,
       modelHint: model.isEmpty ? null : model,
       onvifEnabled: values.onvifEnabled,
@@ -244,7 +253,11 @@ class CameraForm {
         values.port.trim().isEmpty ||
         values.port.trim() ==
             '${defaultPortFor(values.protocol, secure: values.secure)}';
-    final bool secure = protocol != StreamProtocol.rtsp && values.secure;
+    // Encryption carries between the two HTTP kinds, not to or from RTSP.
+    final bool secure =
+        protocol != StreamProtocol.rtsp &&
+        values.protocol != StreamProtocol.rtsp &&
+        values.secure;
     return values.copyWith(
       protocol: protocol,
       secure: secure,

@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
+import 'package:roehens/core/services/certificate_trust.dart';
 import 'package:roehens/core/contracts/ad_contract.dart';
 import 'package:roehens/core/contracts/clock_contract.dart';
 import 'package:roehens/core/contracts/consent_contract.dart';
@@ -544,6 +545,16 @@ class AppProviders {
     }
 
     cameras.addListener(syncLayout);
+    void syncTrust() {
+      for (final Camera c in cameras.value.cameras) {
+        if (c.certPin.isNotEmpty) {
+          CertificateTrust.shared.allow(c.host, c.port, c.certPin);
+        }
+      }
+    }
+
+    cameras.addListener(syncTrust);
+    syncTrust();
     settings.addListener(syncAutoCycle);
     layout.addListener(syncAutoCycle);
     _unlisten
@@ -608,6 +619,7 @@ class AppProviders {
   /// onboarding and the cached unlock. Logs are cleared too.
   Future<void> deleteAllLocalData() async {
     await cameras.deleteAll();
+    CertificateTrust.shared.clear();
     await settings.reset();
     await onboarding.reset();
     await subscription.reset();

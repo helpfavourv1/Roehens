@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:roehens/ui/components/ltr_text.dart';
+import 'package:roehens/core/services/certificate_trust.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/constants/app_constants.dart';
@@ -121,6 +123,10 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
   bool _started = false;
   int _addressLength = 0;
 
+  /// The accepted certificate, and the one the last test refused.
+  String _certPin = '';
+  final ValueNotifier<String?> _refusedCert = ValueNotifier<String?>(null);
+
   /// The masked address left on screen, and the fields it described.
   String? _shownAddress;
   String _shownFields = '';
@@ -176,6 +182,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
       _transport,
       _onvif,
       _secure,
+      _refusedCert,
       _brandId,
       _issues,
       _addressBad,
@@ -214,6 +221,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     _transport.value = values.transport;
     _onvif.value = values.onvifEnabled;
     _secure.value = values.secure;
+    _certPin = values.certPin;
     _brandId.value = values.brandId;
   }
 
@@ -230,6 +238,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
       transport: _transport.value,
       onvifEnabled: _onvif.value,
       secure: _secure.value,
+      certPin: _certPin,
       onvifPort: _onvifPort.text,
       brandId: _brandId.value,
       modelHint: _model.text,
@@ -238,6 +247,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
 
   void _clearTest() {
     _result.value = null;
+    _refusedCert.value = null;
   }
 
   void _parseAddress({required bool submitted}) {
@@ -410,6 +420,8 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     }
     _testing.value = true;
     _result.value = null;
+    _refusedCert.value = null;
+    CertificateTrust.shared.forgetRefused(draft.host, draft.port);
     final ConnectionTestResult result = await _app.connectionTester.run(
       draft,
       values.credentials,
@@ -424,6 +436,61 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     }
     _result.value = result;
     _testing.value = false;
+    if (result.error != null) {
+      _refusedCert.value = CertificateTrust.shared.refused(
+        draft.host,
+        draft.port,
+      );
+    }
+  }
+
+  /// The person accepts the certificate shown, then the test runs again.
+  void _trustCertificate(String fingerprint) {
+    final Camera? draft = _draft(_collect());
+    if (draft == null) {
+      return;
+    }
+    CertificateTrust.shared.allow(draft.host, draft.port, fingerprint);
+    _certPin = fingerprint;
+    unawaited(_runTest());
+  }
+
+  Widget _certificateNotice(AppLocalizations l10n) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: _refusedCert,
+      builder: (BuildContext context, String? fingerprint, Widget? _) {
+        if (fingerprint == null) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              l10n.certUntrusted,
+              style: context.type.body.copyWith(
+                color: context.colors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            LtrText(
+              fingerprint,
+              maxLines: null,
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: l10n.certTrust,
+              kind: AppButtonKind.secondary,
+              expand: true,
+              onPressed: () => _trustCertificate(fingerprint),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _save() async {
@@ -498,6 +565,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
                 _streamsSection(l10n),
                 _advancedSection(l10n),
                 _testSection(l10n),
+                _certificateNotice(l10n),
               ],
             ),
           ),
@@ -634,20 +702,20 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
                     _secure,
                   ]),
                   builder: (BuildContext context, Widget? _) {
-                    if (_protocol.value == StreamProtocol.rtsp) {
-                      return const SizedBox.shrink();
-                    }
                     final bool on = _secure.value;
+                    final String label = _protocol.value == StreamProtocol.rtsp
+                        ? l10n.editRtsps
+                        : l10n.editHttps;
                     return Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.sm),
                       child: AppSection(
                         children: <Widget>[
                           AppListRow(
-                            title: l10n.editHttps,
+                            title: label,
                             showChevron: false,
                             trailing: AppSwitch(
                               value: on,
-                              semanticLabel: l10n.editHttps,
+                              semanticLabel: label,
                               onChanged: _setSecure,
                             ),
                             onTap: () => _setSecure(!on),

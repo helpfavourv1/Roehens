@@ -131,9 +131,12 @@ void main() {
       expect(errorOf('   '), isNotNull);
     });
 
-    test('encrypted schemes are not supported', () {
-      expect(errorOf('rtsps://cam/s'), ErrorClass.unsupportedMedia);
-      expect(errorOf('rtsps://cam/s'), ErrorClass.unsupportedMedia);
+    test('rtsps is read as encrypted RTSP on port 322', () {
+      final ParsedStreamAddress address = RtspUrlNormalizer.parse(
+        'rtsps://cam/s',
+      ).valueOrNull!;
+      expect(address.secure, isTrue);
+      expect(address.port, 322);
     });
 
     test('other schemes are not supported', () {

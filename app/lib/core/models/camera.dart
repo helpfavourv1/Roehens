@@ -20,6 +20,7 @@ class Camera {
     this.subPath,
     this.transport = StreamTransport.auto,
     this.secure = false,
+    this.certPin = '',
     this.brandId,
     this.modelHint,
     this.onvifEnabled = false,
@@ -35,6 +36,7 @@ class Camera {
       host: json['host']! as String,
       port: json['port']! as int,
       secure: json['secure'] as bool? ?? false,
+      certPin: json['certPin'] as String? ?? '',
       mainPath: json['mainPath']! as String,
       subPath: json['subPath'] as String?,
       transport: transportName == null
@@ -70,6 +72,9 @@ class Camera {
 
   /// MJPEG and snapshot cameras reached over HTTPS.
   final bool secure;
+
+  /// SHA-256 of a self-signed certificate the person accepted; empty if none.
+  final String certPin;
   final String? brandId;
   final String? modelHint;
   final bool onvifEnabled;
@@ -92,6 +97,7 @@ class Camera {
       'subPath': subPath,
       'transport': transport.name,
       'secure': secure,
+      'certPin': certPin,
       'brandId': brandId,
       'modelHint': modelHint,
       'onvifEnabled': onvifEnabled,
@@ -112,6 +118,7 @@ class Camera {
     Object? subPath = _unset,
     StreamTransport? transport,
     bool? secure,
+    String? certPin,
     Object? brandId = _unset,
     Object? modelHint = _unset,
     bool? onvifEnabled,
@@ -130,6 +137,7 @@ class Camera {
       subPath: identical(subPath, _unset) ? this.subPath : subPath as String?,
       transport: transport ?? this.transport,
       secure: secure ?? this.secure,
+      certPin: certPin ?? this.certPin,
       brandId: identical(brandId, _unset) ? this.brandId : brandId as String?,
       modelHint: identical(modelHint, _unset)
           ? this.modelHint
@@ -156,6 +164,7 @@ class Camera {
         other.subPath == subPath &&
         other.transport == transport &&
         other.secure == secure &&
+        other.certPin == certPin &&
         other.brandId == brandId &&
         other.modelHint == modelHint &&
         other.onvifEnabled == onvifEnabled &&
@@ -176,6 +185,7 @@ class Camera {
     subPath,
     transport,
     secure,
+    certPin,
     brandId,
     modelHint,
     onvifEnabled,

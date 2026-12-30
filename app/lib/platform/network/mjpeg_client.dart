@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:roehens/platform/network/certificate_check.dart';
 import 'package:roehens/core/errors/app_error.dart';
 import 'package:roehens/core/errors/error_class.dart';
 import 'package:roehens/core/errors/error_mapper.dart';
@@ -88,7 +89,7 @@ class MjpegClient {
   }
 
   HttpClient _newClient(CameraCredentials credentials) {
-    final HttpClient client = _clientFactory()
+    final HttpClient client = (_clientFactory()..badCertificateCallback = acceptTrustedCertificate)
       ..connectionTimeout = connectTimeout;
     answerChallengeOnce(client, credentials);
     return client;

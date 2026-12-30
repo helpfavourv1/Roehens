@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:roehens/platform/network/certificate_check.dart';
 import 'package:roehens/core/errors/app_error.dart';
 import 'package:roehens/core/errors/error_mapper.dart';
 import 'package:roehens/core/errors/result.dart';
@@ -46,7 +47,9 @@ class HttpProbe {
     CameraCredentials credentials = CameraCredentials.none,
   }) async {
     final Stopwatch clock = Stopwatch()..start();
-    final HttpClient client = HttpClient()..connectionTimeout = timeout;
+    final HttpClient client = HttpClient()
+      ..connectionTimeout = timeout
+      ..badCertificateCallback = acceptTrustedCertificate;
     answerChallengeOnce(client, credentials);
     try {
       final HttpClientRequest request = await client

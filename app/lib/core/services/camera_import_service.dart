@@ -103,7 +103,8 @@ class CameraImportService {
     int invalid = 0;
     final Set<String> seen = <String>{};
     for (final Object? entry in rawCameras.take(Limits.maxImportCameras)) {
-      final Camera? camera = _readCamera(entry);
+      // A file must never decide which certificates are trusted.
+      final Camera? camera = _readCamera(entry)?.copyWith(certPin: '');
       if (camera == null || !seen.add(_addressKey(camera))) {
         invalid++;
         continue;

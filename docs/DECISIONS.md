@@ -288,3 +288,7 @@ Also done first, as the prerequisites HANDOFF section 7 listed.
 
 ## N2 done (29 Dec 2026)
 Find cameras button and Same Wi-Fi / Away from home chips on the add form; pasted address stays with the password masked; Test connection is secondary; samples and https done earlier. CI: 1108 tests (commit 35c28df). Not seen on a device. Next: rtsps and self-signed certificates, then N3, N4, verification. APK only when the owner asks.
+
+## rtsps and self-signed certificates (29 Dec 2026)
+- rtsps:// accepted (port 322). mpv verifies no certificate by default in this build, so the probe does not either; the switch label says identity is not checked. Player behaviour is from the mpv manual, not tested on a phone.
+- https with a self-signed certificate: a failed test shows the SHA-256 fingerprint and a Trust button. Stored per camera (certPin, m003; R2 events migration becomes m004), stripped on export and import. MJPEG, snapshot and HTTP probe honour it. ONVIF over https is not covered.

@@ -531,6 +531,18 @@
   "@editFindCameras": {
     "description": "Button on the Add camera form that opens discovery."
   },
+  "editRtsps": "Use RTSPS (encrypted; identity not checked)",
+  "@editRtsps": {
+    "description": "Switch for encrypted RTSP."
+  },
+  "certUntrusted": "This camera's certificate isn't signed by a trusted authority. Trust it only if this is your camera. Its SHA-256 fingerprint:",
+  "@certUntrusted": {
+    "description": "Shown after a test refused a certificate."
+  },
+  "certTrust": "Trust this certificate",
+  "@certTrust": {
+    "description": "Accepts the certificate shown."
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

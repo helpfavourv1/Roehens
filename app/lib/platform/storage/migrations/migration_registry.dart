@@ -1,5 +1,6 @@
 import 'package:roehens/platform/storage/migrations/m001_initial_schema.dart';
 import 'package:roehens/platform/storage/migrations/m002_camera_secure.dart';
+import 'package:roehens/platform/storage/migrations/m003_camera_cert_pin.dart';
 import 'package:roehens/platform/storage/migrations/migration.dart';
 
 /// The ordered list of migrations. Later releases append to [standard].
@@ -21,7 +22,7 @@ class MigrationRegistry {
   factory MigrationRegistry.standard() {
     return MigrationRegistry(const <Migration>[
       M001InitialSchema(),
-      M002CameraSecure(),
+      M002CameraSecure(), M003CameraCertPin(),
     ]);
   }
 

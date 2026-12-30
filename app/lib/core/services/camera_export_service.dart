@@ -36,7 +36,10 @@ class CameraExportService {
     final CameraExportBundle bundle = CameraExportBundle(
       exportedAt: now,
       appVersion: appVersion,
-      cameras: List<Camera>.unmodifiable(cameras),
+      // An accepted certificate is this phone's decision; it is not shared.
+      cameras: List<Camera>.unmodifiable(
+        cameras.map((Camera c) => c.copyWith(certPin: '')),
+      ),
     );
     final String text = const JsonEncoder.withIndent('  ')
         .convert(bundle.toJson());

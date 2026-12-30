@@ -119,21 +119,28 @@ class RtspProbe {
   /// The request address without credentials.
   static String _target(Uri uri) {
     return Uri(
-      scheme: 'rtsp',
+      scheme: uri.scheme,
       host: uri.host,
-      port: uri.hasPort ? uri.port : 554,
+      port: _port(uri),
       path: uri.path.isEmpty ? '/' : uri.path,
       query: uri.hasQuery ? uri.query : null,
     ).toString();
   }
 
+  static int _port(Uri uri) =>
+      uri.hasPort ? uri.port : (uri.scheme == 'rtsps' ? 322 : 554);
+
   Future<_Reply> _exchange(Uri uri, String? authorization) async {
-    final int port = uri.hasPort ? uri.port : 554;
-    final Socket socket = await Socket.connect(
-      uri.host,
-      port,
-      timeout: timeout,
-    );
+    // The player does not check an rtsps certificate, so the test does not
+    // either: it must agree with what will play.
+    final Socket socket = uri.scheme == 'rtsps'
+        ? await SecureSocket.connect(
+            uri.host,
+            _port(uri),
+            timeout: timeout,
+            onBadCertificate: (X509Certificate _) => true,
+          )
+        : await Socket.connect(uri.host, _port(uri), timeout: timeout);
     try {
       final StringBuffer request = StringBuffer()
         ..write('DESCRIBE ${_target(uri)} RTSP/1.0\r\n')
