@@ -814,6 +814,66 @@ abstract class AppLocalizations {
   /// **'Trust this certificate'**
   String get certTrust;
 
+  /// statusPaused
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get statusPaused;
+
+  /// tileRefresh
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get tileRefresh;
+
+  /// tileFullscreen
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get tileFullscreen;
+
+  /// tileEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit camera'**
+  String get tileEdit;
+
+  /// tileDeleteBody
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this camera? It and its saved password are removed from this phone.'**
+  String get tileDeleteBody;
+
+  /// liveRefreshAll
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh all cameras'**
+  String get liveRefreshAll;
+
+  /// liveLongPressTip
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: press and hold a tile for options.'**
+  String get liveLongPressTip;
+
+  /// liveTipDismiss
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss tip'**
+  String get liveTipDismiss;
+
+  /// liveTooMany
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can\'t play this many streams at once. Choose a layout with fewer tiles.'**
+  String get liveTooMany;
+
+  /// settingsLimitTiles
+  ///
+  /// In en, this message translates to:
+  /// **'Limit live tiles to what this phone handles well'**
+  String get settingsLimitTiles;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:

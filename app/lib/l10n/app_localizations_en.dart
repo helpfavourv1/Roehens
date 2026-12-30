@@ -435,6 +435,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get certTrust => 'Trust this certificate';
 
   @override
+  String get statusPaused => 'Paused';
+
+  @override
+  String get tileRefresh => 'Refresh';
+
+  @override
+  String get tileFullscreen => 'Full screen';
+
+  @override
+  String get tileEdit => 'Edit camera';
+
+  @override
+  String get tileDeleteBody =>
+      'Delete this camera? It and its saved password are removed from this phone.';
+
+  @override
+  String get liveRefreshAll => 'Refresh all cameras';
+
+  @override
+  String get liveLongPressTip => 'Tip: press and hold a tile for options.';
+
+  @override
+  String get liveTipDismiss => 'Dismiss tip';
+
+  @override
+  String get liveTooMany =>
+      'This phone can\'t play this many streams at once. Choose a layout with fewer tiles.';
+
+  @override
+  String get settingsLimitTiles =>
+      'Limit live tiles to what this phone handles well';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override
