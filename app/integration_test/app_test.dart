@@ -1,8 +1,11 @@
 // Runs the real app on the emulator: real storage, real plugins and the live
 // sample cameras on our website. Workflow `emulator_check`.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:roehens/main.dart' as app;
+import 'package:roehens/app/app.dart';
+import 'package:roehens/app/bootstrap.dart';
+import 'package:roehens/core/errors/global_error_handler.dart';
 
 void main() {
   final IntegrationTestWidgetsFlutterBinding binding =
@@ -21,6 +24,7 @@ void main() {
     }
 
     Future<void> shot(String name) async {
+      debugPrint('step $name');
       await wait();
       await binding.takeScreenshot(name);
     }
@@ -32,7 +36,10 @@ void main() {
       await wait(2);
     }
 
-    app.main();
+    // Not main(): its error hooks would replace the test's own and hide failures.
+    runApp(
+      RoehensApp(providers: await bootstrap(), errors: GlobalErrorHandler()),
+    );
     await wait(5);
     await binding.convertFlutterSurfaceToImage();
     await shot('50_app_start');

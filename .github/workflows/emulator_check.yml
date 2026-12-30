@@ -51,8 +51,8 @@ jobs:
           disable-animations: true
           working-directory: app
           script: |
-            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d emulator-5554 > ../ci.log 2>&1 || (tail -n 150 ../ci.log; exit 1)
-            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/visual_spike_test.dart -d emulator-5554 >> ../ci.log 2>&1 || (tail -n 150 ../ci.log; exit 1)
+            timeout 1200 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d emulator-5554 > ../ci.log 2>&1 || (tail -n 150 ../ci.log; exit 1)
+            timeout 1200 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/visual_spike_test.dart -d emulator-5554 >> ../ci.log 2>&1 || (tail -n 150 ../ci.log; exit 1)
 
       - name: Result
         if: always()
