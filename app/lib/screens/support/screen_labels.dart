@@ -19,6 +19,7 @@ String streamStatusLabel(AppLocalizations l10n, StreamStatus status) {
     StreamStatus.reconnecting => l10n.statusReconnecting,
     StreamStatus.error => l10n.statusError,
     StreamStatus.offline => l10n.statusOffline,
+    StreamStatus.paused => l10n.statusPaused,
   };
 }
 

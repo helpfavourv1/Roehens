@@ -16,7 +16,8 @@ enum StreamStatus {
   connecting,
   reconnecting,
   error,
-  offline;
+  offline,
+  paused;
 
   /// The status that matches a playback state.
   static StreamStatus fromPlayerState(PlayerState state) {
@@ -34,6 +35,7 @@ enum StreamStatus {
     StreamStatus.connecting || StreamStatus.reconnecting => AppIconName.refresh,
     StreamStatus.error => AppIconName.warning,
     StreamStatus.offline => AppIconName.wifiOff,
+    StreamStatus.paused => AppIconName.pause,
   };
 
   Color color(AppColors colors) => switch (this) {
@@ -41,7 +43,7 @@ enum StreamStatus {
     StreamStatus.connecting ||
     StreamStatus.reconnecting => colors.streamConnecting,
     StreamStatus.error => colors.streamError,
-    StreamStatus.offline => colors.streamOffline,
+    StreamStatus.offline || StreamStatus.paused => colors.streamOffline,
   };
 }
 

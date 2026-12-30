@@ -24,6 +24,7 @@ class Limits {
   static const int tabletDecoderBudget = 8;
   static const Duration posterRefresh = Duration(seconds: 5);
   static const Duration mainStreamSettle = Duration(milliseconds: 400);
+  static const Duration firstPictureTimeout = Duration(seconds: 20);
   static const Duration resumeStagger = Duration(milliseconds: 150);
 
   // Grid (A3).

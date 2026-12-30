@@ -173,3 +173,7 @@ Find cameras button and Same Wi-Fi / Away from home chips on the add form; paste
 ## rtsps and self-signed certificates (29 Dec 2026)
 - rtsps:// accepted (port 322). mpv verifies no certificate by default in this build, so the probe does not either; the switch label says identity is not checked. Player behaviour is from the mpv manual, not tested on a phone.
 - https with a self-signed certificate: a failed test shows the SHA-256 fingerprint and a Trust button. Stored per camera (certPin, m003; R2 events migration becomes m004), stripped on export and import. MJPEG, snapshot and HTTP probe honour it. ONVIF over https is not covered.
+
+## N3 (29 Dec 2026)
+- Why tiles past the limit looked live: snapshot cameras cost no decoder and held MJPEG tiles refresh a still every 5 s (from code; not matched to the screenshots).
+- Tile press-and-hold menu, refresh all (row icon), occasional tip, Connecting/Paused words, 20 s first-picture timeout, tiles 16:9 to 4:3 with the whole picture, all visible tiles play by default (Settings can limit), message under memory pressure, surface colour behind the banner (needs a device check).

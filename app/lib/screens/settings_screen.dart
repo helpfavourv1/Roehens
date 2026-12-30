@@ -232,6 +232,15 @@ class SettingsScreen extends StatelessWidget {
             onChanged: (bool v) =>
                 unawaited(app.settings.setHaptics(enabled: v)),
           ),
+          _switchRow(
+            title: l10n.settingsLimitTiles,
+            value: s.limitLiveTiles,
+            onChanged: (bool v) => unawaited(
+              app.settings.update(
+                (AppSettings current) => current.copyWith(limitLiveTiles: v),
+              ),
+            ),
+          ),
         ],
       ),
     );

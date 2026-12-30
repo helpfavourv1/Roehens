@@ -543,6 +543,46 @@
   "@certTrust": {
     "description": "Accepts the certificate shown."
   },
+  "statusPaused": "Paused",
+  "@statusPaused": {
+    "description": "statusPaused"
+  },
+  "tileRefresh": "Refresh",
+  "@tileRefresh": {
+    "description": "tileRefresh"
+  },
+  "tileFullscreen": "Full screen",
+  "@tileFullscreen": {
+    "description": "tileFullscreen"
+  },
+  "tileEdit": "Edit camera",
+  "@tileEdit": {
+    "description": "tileEdit"
+  },
+  "tileDeleteBody": "Delete this camera? It and its saved password are removed from this phone.",
+  "@tileDeleteBody": {
+    "description": "tileDeleteBody"
+  },
+  "liveRefreshAll": "Refresh all cameras",
+  "@liveRefreshAll": {
+    "description": "liveRefreshAll"
+  },
+  "liveLongPressTip": "Tip: press and hold a tile for options.",
+  "@liveLongPressTip": {
+    "description": "liveLongPressTip"
+  },
+  "liveTipDismiss": "Dismiss tip",
+  "@liveTipDismiss": {
+    "description": "liveTipDismiss"
+  },
+  "liveTooMany": "This phone can't play this many streams at once. Choose a layout with fewer tiles.",
+  "@liveTooMany": {
+    "description": "liveTooMany"
+  },
+  "settingsLimitTiles": "Limit live tiles to what this phone handles well",
+  "@settingsLimitTiles": {
+    "description": "settingsLimitTiles"
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

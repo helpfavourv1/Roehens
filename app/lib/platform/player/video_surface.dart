@@ -11,7 +11,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 /// because they may not import `platform/`.
 Widget buildVideoSurface(
   Object? handle, {
-  BoxFit fit = BoxFit.cover,
+  BoxFit fit = BoxFit.contain,
   Color? backdrop,
 }) {
   // Callers pass the design token `videoBackdrop`; without one the fill is clear.

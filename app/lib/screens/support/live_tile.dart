@@ -23,6 +23,7 @@ class LiveTile extends StatelessWidget {
     required this.camera,
     required this.onOpen,
     required this.onProblem,
+    this.onMenu,
     this.showLabels = true,
   });
 
@@ -34,6 +35,9 @@ class LiveTile extends StatelessWidget {
   /// The tile is in error: open its message and actions.
   final void Function(AppError error) onProblem;
   final bool showLabels;
+
+  /// Press and hold.
+  final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -51,20 +55,27 @@ class LiveTile extends StatelessWidget {
                 DateFormatter.age(poster.capturedAt, DateTime.now()),
               );
         if (pooled == null) {
+          final StreamStatus waiting = live.isHeld(camera.id)
+              ? StreamStatus.paused
+              : StreamStatus.connecting;
           return CameraTile(
             name: camera.name,
-            status: StreamStatus.offline,
-            statusLabel: streamStatusLabel(l10n, StreamStatus.offline),
+            status: waiting,
+            statusLabel: streamStatusLabel(l10n, waiting),
             poster: poster?.bytes,
             posterAgeLabel: age,
             showLabels: showLabels,
             onTap: onOpen,
+            onLongPress: onMenu,
           );
         }
         return ValueListenableBuilder<PlayerState>(
           valueListenable: pooled.state,
           builder: (BuildContext context, PlayerState state, Widget? _) {
-            final StreamStatus status = StreamStatus.fromPlayerState(state);
+            // A session that has not started yet is connecting, not offline.
+            final StreamStatus status = state is PlayerIdle
+                ? StreamStatus.connecting
+                : StreamStatus.fromPlayerState(state);
             final AppError? error = state is PlayerError ? state.error : null;
             return ValueListenableBuilder<VideoSize?>(
               valueListenable: pooled.videoSize,
@@ -86,6 +97,7 @@ class LiveTile extends StatelessWidget {
                   showLabels: showLabels,
                   onTap: error == null ? onOpen : () => onProblem(error),
                   onStatusTap: error == null ? null : () => onProblem(error),
+                  onLongPress: onMenu,
                 );
               },
             );

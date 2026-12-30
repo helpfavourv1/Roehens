@@ -19,6 +19,10 @@ class AppSettings {
     this.hapticsEnabled = true,
     this.autoCycleEnabled = false,
     this.autoCycleSeconds = Limits.defaultAutoCycleSeconds,
+    this.limitLiveTiles = false,
+    this.longPressUses = 0,
+    this.launches = 0,
+    this.hintDay = 0,
     this.schemaVersion = AppConstants.settingsSchemaVersion,
   });
 
@@ -47,6 +51,10 @@ class AppSettings {
           json['autoCycleEnabled'] as bool? ?? defaults.autoCycleEnabled,
       autoCycleSeconds:
           json['autoCycleSeconds'] as int? ?? defaults.autoCycleSeconds,
+      limitLiveTiles: json['limitLiveTiles'] as bool? ?? defaults.limitLiveTiles,
+      longPressUses: json['longPressUses'] as int? ?? defaults.longPressUses,
+      launches: json['launches'] as int? ?? defaults.launches,
+      hintDay: json['hintDay'] as int? ?? defaults.hintDay,
       schemaVersion: json['schemaVersion'] as int? ?? defaults.schemaVersion,
     );
   }
@@ -66,6 +74,14 @@ class AppSettings {
   final int autoCycleSeconds;
   final int schemaVersion;
 
+  /// Play only as many tiles as the phone handles well; off plays them all.
+  final bool limitLiveTiles;
+
+  /// Counters behind the occasional press-and-hold tip.
+  final int longPressUses;
+  final int launches;
+  final int hintDay;
+
   Map<String, Object?> toJson() {
     return <String, Object?>{
       'themeMode': themeMode.name,
@@ -77,6 +93,10 @@ class AppSettings {
       'hapticsEnabled': hapticsEnabled,
       'autoCycleEnabled': autoCycleEnabled,
       'autoCycleSeconds': autoCycleSeconds,
+      'limitLiveTiles': limitLiveTiles,
+      'longPressUses': longPressUses,
+      'launches': launches,
+      'hintDay': hintDay,
       'schemaVersion': schemaVersion,
     };
   }
@@ -91,6 +111,10 @@ class AppSettings {
     bool? hapticsEnabled,
     bool? autoCycleEnabled,
     int? autoCycleSeconds,
+    bool? limitLiveTiles,
+    int? longPressUses,
+    int? launches,
+    int? hintDay,
     int? schemaVersion,
   }) {
     return AppSettings(
@@ -105,6 +129,10 @@ class AppSettings {
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
       autoCycleEnabled: autoCycleEnabled ?? this.autoCycleEnabled,
       autoCycleSeconds: autoCycleSeconds ?? this.autoCycleSeconds,
+      limitLiveTiles: limitLiveTiles ?? this.limitLiveTiles,
+      longPressUses: longPressUses ?? this.longPressUses,
+      launches: launches ?? this.launches,
+      hintDay: hintDay ?? this.hintDay,
       schemaVersion: schemaVersion ?? this.schemaVersion,
     );
   }
@@ -121,6 +149,10 @@ class AppSettings {
         other.hapticsEnabled == hapticsEnabled &&
         other.autoCycleEnabled == autoCycleEnabled &&
         other.autoCycleSeconds == autoCycleSeconds &&
+        other.limitLiveTiles == limitLiveTiles &&
+        other.longPressUses == longPressUses &&
+        other.launches == launches &&
+        other.hintDay == hintDay &&
         other.schemaVersion == schemaVersion;
   }
 
@@ -135,6 +167,10 @@ class AppSettings {
     hapticsEnabled,
     autoCycleEnabled,
     autoCycleSeconds,
+    limitLiveTiles,
+    longPressUses,
+    launches,
+    hintDay,
     schemaVersion,
   );
 }

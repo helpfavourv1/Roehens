@@ -47,7 +47,10 @@ class BannerAdSlot extends StatelessWidget {
                     child: SizedBox(
                       height: slot.height.clamp(0, AppSizes.bannerMaxHeight),
                       width: double.infinity,
-                      child: viewBuilder(view),
+                      child: ColoredBox(
+                        color: context.colors.bgSecondary,
+                        child: viewBuilder(view),
+                      ),
                     ),
                   ),
                 )

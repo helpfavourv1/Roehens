@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:roehens/core/errors/error_class.dart';
 import 'package:roehens/core/constants/limits.dart';
 import 'package:roehens/core/contracts/clock_contract.dart';
 import 'package:roehens/core/contracts/logger_contract.dart';
@@ -42,6 +43,7 @@ class PooledSession {
   );
 
   Timer? _retryTimer;
+  Timer? _firstPicture;
   DateTime? _playingSince;
   bool _disposed = false;
 
@@ -59,6 +61,18 @@ class PooledSession {
     if (_disposed) {
       return;
     }
+    // A stream that never shows a picture counts as failed.
+    _firstPicture?.cancel();
+    _firstPicture = Timer(Limits.firstPictureTimeout, () {
+      if (!_disposed && session.state.value is! PlayerPlaying) {
+        _handleError(
+          const AppError(
+            ErrorClass.networkUnreachable,
+            detail: 'no picture in time',
+          ),
+        );
+      }
+    });
     try {
       await session.open(source);
     } catch (error) {
@@ -74,6 +88,7 @@ class PooledSession {
     final PlayerState next = session.state.value;
     switch (next) {
       case PlayerPlaying():
+        _firstPicture?.cancel();
         _playingSince ??= _clock.now();
         _retryTimer?.cancel();
         state.value = next;
@@ -90,6 +105,7 @@ class PooledSession {
   }
 
   void _handleError(AppError error) {
+    _firstPicture?.cancel();
     final DateTime? since = _playingSince;
     _playingSince = null;
     if (since != null) {
@@ -127,6 +143,7 @@ class PooledSession {
     }
     _disposed = true;
     _retryTimer?.cancel();
+    _firstPicture?.cancel();
     session.state.removeListener(_onSessionState);
     try {
       await session.dispose();

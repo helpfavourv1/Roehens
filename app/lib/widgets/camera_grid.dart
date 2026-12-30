@@ -23,14 +23,34 @@ class CameraGrid extends StatelessWidget {
   /// Defaults to 4 on phones and 8 on tablets.
   final double? gutter;
 
+  /// Tiles grow from 16:9 toward 4:3 to use the height there is.
+  static double heightFor(
+    double width,
+    double available,
+    int rows,
+    double gap,
+  ) {
+    final double wide = width / AppSizes.tileAspectRatio;
+    final double tall = width * 3 / 4;
+    if (!available.isFinite) {
+      return wide;
+    }
+    return ((available - gap * (rows - 1)) / rows).clamp(wide, tall);
+  }
+
   @override
   Widget build(BuildContext context) {
     final double gap = gutter ?? context.gridGutter;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints box) {
         final double tileWidth = (box.maxWidth - gap * (columns - 1)) / columns;
-        final double tileHeight = tileWidth / AppSizes.tileAspectRatio;
         final int usedRows = (tiles.length / columns).ceil().clamp(1, rows);
+        final double tileHeight = heightFor(
+          tileWidth,
+          box.maxHeight,
+          usedRows,
+          gap,
+        );
         final double blockHeight = usedRows * tileHeight + (usedRows - 1) * gap;
 
         final List<Widget> rowWidgets = <Widget>[];

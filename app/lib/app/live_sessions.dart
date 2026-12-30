@@ -110,6 +110,20 @@ class LiveSessions extends ChangeNotifier {
   /// What the grid decided for the cameras on the current page.
   GridPlan get plan => _plan;
 
+  /// True while tiles are held back because the system is short of memory.
+  bool get isUnderPressure => _pressure;
+
+  /// True when the grid chose not to play this camera.
+  bool isHeld(String cameraId) =>
+      _plan.planFor(cameraId)?.mode == TileMode.poster;
+
+  /// Starts every running stream again.
+  Future<void> retryAll() async {
+    for (final String key in pool.keys.toList()) {
+      await pool.retry(key);
+    }
+  }
+
   /// The camera shown fullscreen, if any.
   String? get focusedId => _focusId;
 
@@ -267,7 +281,9 @@ class LiveSessions extends ChangeNotifier {
           visible: visible,
           decoderBudget: _pressure
               ? 1
-              : GridPlanner.budgetFor(isTablet: _isTablet),
+              : (settings.value.limitLiveTiles
+                    ? GridPlanner.budgetFor(isTablet: _isTablet)
+                    : visible.length),
           preferSubstream: settings.value.gridSubstreamDefault,
         );
         for (final TilePlan tile in plan.tiles) {

@@ -1,3 +1,5 @@
+import 'package:roehens/core/models/app_settings.dart';
+import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -15,9 +17,16 @@ Future<AppProviders> bootstrap() async {
   // The bundled fonts' licenses join the open-source licenses screen.
   registerIconLicense();
   final PackageInfo info = await PackageInfo.fromPlatform();
-  return AppProviders.create(
+  final AppProviders app = await AppProviders.create(
     appVersion: info.version,
     buildNumber: info.buildNumber,
     flagsUrl: Uri.parse(AppConstants.flagsUrl),
   );
+  // Counted for the occasional press-and-hold tip.
+  unawaited(
+    app.settings.update(
+      (AppSettings s) => s.copyWith(launches: s.launches + 1),
+    ),
+  );
+  return app;
 }

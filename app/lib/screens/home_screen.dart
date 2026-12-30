@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:roehens/screens/support/tile_menu.dart';
+import 'package:roehens/core/services/long_press_hint.dart';
+import 'package:roehens/core/models/app_settings.dart';
 import 'package:roehens/app/app_providers.dart';
 import 'package:roehens/app/app_scope.dart';
 import 'package:roehens/core/errors/app_error.dart';
@@ -77,8 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
     _sync();
   }
 
+  final ValueNotifier<bool> _hintDone = ValueNotifier<bool>(false);
+
   @override
   void dispose() {
+    _hintDone.dispose();
     final VoidCallback? listener = _onTick;
     if (listener != null) {
       _app.autoCycle.ticks.removeListener(listener);
@@ -107,6 +113,80 @@ class _HomeScreenState extends State<HomeScreen> {
       _app.adState.setLive(live: active);
       _app.autoCycle.setViewing(viewing: active);
     });
+  }
+
+  void _openMenu(Camera camera) {
+    _app.autoCycle.userInteracted();
+    _hintDone.value = true;
+    unawaited(
+      _app.settings.update(
+        (AppSettings s) => s.copyWith(longPressUses: s.longPressUses + 1),
+      ),
+    );
+    unawaited(
+      showTileMenu(
+        context,
+        camera: camera,
+        onFullscreen: () => unawaited(
+          openFullscreen(context, camera.id, fromLive: true),
+        ),
+        onEdit: () => widget.onEditCamera(camera),
+      ),
+    );
+  }
+
+  /// The occasional press-and-hold tip, and the low-memory message.
+  Widget _notices(AppLocalizations l10n) {
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[
+        _app.live,
+        _app.settings,
+        _app.cameras,
+        _hintDone,
+      ]),
+      builder: (BuildContext context, Widget? _) {
+        final bool hint =
+            !_hintDone.value &&
+            _app.cameras.value.cameras.isNotEmpty &&
+            LongPressHint.shouldShow(_app.settings.value, DateTime.now());
+        final String? message = _app.live.isUnderPressure
+            ? l10n.liveTooMany
+            : (hint ? l10n.liveLongPressTip : null);
+        if (message == null) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  message,
+                  style: context.type.footnote.copyWith(
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+              ),
+              if (!_app.live.isUnderPressure)
+                AppIconButton(
+                  icon: AppIconName.close,
+                  semanticLabel: l10n.liveTipDismiss,
+                  onPressed: () {
+                    _hintDone.value = true;
+                    unawaited(
+                      _app.settings.update(
+                        (AppSettings s) => s.copyWith(
+                          hintDay: LongPressHint.dayOf(DateTime.now()),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   void _advance() {
@@ -162,6 +242,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         _actionsRow(context, l10n),
+        _notices(l10n),
         PersistenceWarningBanner(
           issue: _app.persistence,
           degradedMessage: l10n.persistenceDegraded,
@@ -219,6 +300,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 semanticLabel: l10n.helpHubAwayTitle,
                 hintOnLongPress: true,
                 onPressed: widget.onAwayFromHome,
+              ),
+              AppIconButton(
+                icon: AppIconName.refresh,
+                semanticLabel: l10n.liveRefreshAll,
+                hintOnLongPress: true,
+                onPressed: count == 0
+                    ? null
+                    : () => unawaited(_app.live.retryAll()),
               ),
               AppIconButton(
                 icon: AppIconName.autoCycle,
@@ -321,6 +410,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         key: ValueKey<String>(camera.id),
                         camera: camera,
                         showLabels: showLabels,
+                        onMenu: () => _openMenu(camera),
                         onOpen: () {
                           _app.autoCycle.userInteracted();
                           unawaited(
