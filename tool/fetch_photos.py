@@ -1,5 +1,5 @@
 """Finds public-domain photos on Wikimedia Commons and draws a numbered sheet."""
-import io, json, urllib.parse, urllib.request
+import io, json, os, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 
 UA = {'User-Agent': 'RoehensPhotoPicker/1.0 (https://github.com/helpfavourv1/Roehens)'}
@@ -10,6 +10,11 @@ QUERIES = ['house front driveway', 'living room interior', 'shop interior',
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
 
+
+chosen = os.environ.get('PHOTO_URL')
+if chosen:
+    Image.open(io.BytesIO(get(chosen))).convert('RGB').save('photos/chosen.png')
+    raise SystemExit(0)
 
 picks, sheet = [], []
 for q in QUERIES:

@@ -1,6 +1,10 @@
 name: fetch_photos
 on:
   workflow_dispatch:
+    inputs:
+      photo:
+        description: Address of one photo to fetch; empty draws a sheet of candidates
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -10,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Find public-domain photos
+        env:
+          PHOTO_URL: ${{ inputs.photo }}
         run: |
           pip install -q pillow
           mkdir -p photos
