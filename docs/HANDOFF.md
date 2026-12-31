@@ -183,3 +183,5 @@ Drag to reorder from a handle (buttons stay), "Show the introduction again" in S
 
 ## Verification (30 Dec 2026)
 1116 tests, full_check PASS, emulator_check PASS on the real app, profile APK compiles. Open items in VISUAL_QA.md. APK when the owner asks.
+
+30 Dec, second emulator run: passed; two cameras stack at full width. Banner still shows black around "Test Ad" in the screenshot; needs the phone. Font warning still open.

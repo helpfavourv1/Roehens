@@ -52,3 +52,5 @@ Header/navigation (done in N1, not seen on device); add-camera discovery and pas
 ## 30 Dec 2026: emulator run of the real app (passed)
 Seen: first run, empty home, both sample cameras added and live, tile menu, full screen, layout sheet, settings, help.
 Open: empty space above and below two tiles on a phone; banner area shows black around "Test Ad" (platform views may not capture, check on phone); onboarding dots were left-aligned (centred after this run, not re-shot); MaterialIcons font warning in the profile build, cause unknown.
+
+30 Dec, second emulator run: passed; two cameras stack at full width. Banner still shows black around "Test Ad" in the screenshot; needs the phone. Font warning still open.
