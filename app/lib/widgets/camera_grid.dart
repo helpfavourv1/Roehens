@@ -38,13 +38,36 @@ class CameraGrid extends StatelessWidget {
     return ((available - gap * (rows - 1)) / rows).clamp(wide, tall);
   }
 
+  /// On an upright phone one or two cameras take the full width, one above
+  /// the other. Anything else keeps the chosen layout.
+  static (int columns, int rows) shapeFor(
+    int columns,
+    int rows,
+    int count,
+    double width,
+    double height,
+  ) {
+    final bool uprightPhone = width < 600 && height > width;
+    if (uprightPhone && count > 0 && count <= 2) {
+      return (1, count);
+    }
+    return (columns, rows);
+  }
+
   @override
   Widget build(BuildContext context) {
     final double gap = gutter ?? context.gridGutter;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints box) {
-        final double tileWidth = (box.maxWidth - gap * (columns - 1)) / columns;
-        final int usedRows = (tiles.length / columns).ceil().clamp(1, rows);
+        final (int across, int down) = shapeFor(
+          columns,
+          rows,
+          tiles.length,
+          box.maxWidth,
+          box.maxHeight,
+        );
+        final double tileWidth = (box.maxWidth - gap * (across - 1)) / across;
+        final int usedRows = (tiles.length / across).ceil().clamp(1, down);
         final double tileHeight = heightFor(
           tileWidth,
           box.maxHeight,
@@ -56,8 +79,8 @@ class CameraGrid extends StatelessWidget {
         final List<Widget> rowWidgets = <Widget>[];
         for (int row = 0; row < usedRows; row++) {
           final List<Widget> cells = <Widget>[];
-          for (int col = 0; col < columns; col++) {
-            final int index = row * columns + col;
+          for (int col = 0; col < across; col++) {
+            final int index = row * across + col;
             if (index >= tiles.length) {
               break;
             }

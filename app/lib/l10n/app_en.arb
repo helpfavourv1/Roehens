@@ -587,6 +587,10 @@
   "@settingsReplayIntro": {
     "description": "Opens the first-run pages again."
   },
+  "layoutHeatNote": "Playing this many streams can warm the phone and drain the battery.",
+  "@layoutHeatNote": {
+    "description": "Note for layouts of nine or more."
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

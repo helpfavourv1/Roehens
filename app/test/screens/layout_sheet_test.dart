@@ -8,19 +8,24 @@ import '../support/pump_app.dart';
 import '../support/screen_harness.dart';
 
 void main() {
-  Future<ScreenHarness> open(WidgetTester tester) async {
+  Future<ScreenHarness> open(
+    WidgetTester tester, {
+    int count = 3,
+    Size size = const Size(400, 1400),
+  }) async {
     final ScreenHarness h = await ScreenHarness.boot(
       tester,
       cameras: <Camera>[
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < count; i++)
           cameraWithSub(id: 'c$i', name: 'Cam $i', sortIndex: i),
       ],
     );
     await pumpApp(
       tester,
-      const LayoutSheetContent(),
+      // The sheet that shows it scrolls, so the test does too.
+      const SingleChildScrollView(child: LayoutSheetContent()),
       providers: h.app,
-      size: const Size(400, 1400),
+      size: size,
     );
     await settle(tester, milliseconds: 300);
     return h;
@@ -90,5 +95,31 @@ void main() {
     await settle(tester, milliseconds: 300);
 
     expect(h.app.layout.value.cameraIds, <String>['c2', 'c0', 'c1']);
+  });
+
+  testWidgets('dragging near the bottom edge scrolls a long list', (
+    WidgetTester tester,
+  ) async {
+    await open(tester, count: 17, size: const Size(400, 700));
+    final Finder handle = find.byWidgetPredicate(
+      (Widget w) => w is Draggable<int>,
+    );
+    await tester.ensureVisible(handle.first);
+    await settle(tester, milliseconds: 300);
+    final ScrollableState list = Scrollable.of(tester.element(handle.first));
+    final double before = list.position.pixels;
+
+    final TestGesture gesture = await tester.startGesture(
+      tester.getCenter(handle.first),
+    );
+    await gesture.moveBy(const Offset(0, 30));
+    await tester.pump();
+    await gesture.moveTo(Offset(tester.getCenter(handle.first).dx, 690));
+    for (int i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(list.position.pixels, greaterThan(before));
+    await gesture.up();
+    await settle(tester, milliseconds: 300);
   });
 }

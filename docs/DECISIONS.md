@@ -299,3 +299,6 @@ Find cameras button and Same Wi-Fi / Away from home chips on the add form; paste
 
 ## N4 (29 Dec 2026)
 Drag to reorder from a handle (buttons stay), "Show the introduction again" in Settings, debug/profile choice on android_debug (profile build not yet run). Help lists already have bottom padding; unchanged. Next: verification (emulator tests on the real app, tile menu and timeout tests, emulator_check, full_check).
+
+## 30 Dec 2026: space, banner, heat note
+One or two cameras stack at full width on an upright phone (owner approved). The banner view takes the ad size inside a fixed-height slot. Note on layouts of 9+. Tests for find-from-form, grid shapes and drag scrolling.

@@ -86,6 +86,21 @@ class LayoutSheetContent extends StatelessWidget {
                   ),
                 ),
               ),
+              if (size >= 9)
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.md,
+                    0,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                  ),
+                  child: Text(
+                    l10n.layoutHeatNote,
+                    style: context.type.footnote.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                  ),
+                ),
               if (order.length > 1)
                 Padding(
                   padding: const EdgeInsetsDirectional.symmetric(

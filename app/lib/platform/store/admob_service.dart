@@ -5,6 +5,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart' as ads;
 import 'package:roehens/core/constants/limits.dart';
@@ -63,12 +64,21 @@ class GoogleAdsBackend implements AdsBackend {
       adUnitId: unitId,
       request: const ads.AdRequest(),
       listener: ads.BannerAdListener(
-        onAdLoaded: (ads.Ad ad) {
+        onAdLoaded: (ads.Ad ad) async {
+          // The view takes the ad's own size, so no empty native area shows
+          // beside it. The slot keeps the requested height, so nothing jumps.
+          final ads.AdSize? actual = await banner.getPlatformAdSize();
           if (!done.isCompleted) {
             done.complete(
               LoadedBanner(
                 height: size.height.toDouble(),
-                view: ads.AdWidget(ad: banner),
+                view: Center(
+                  child: SizedBox(
+                    width: (actual?.width ?? size.width).toDouble(),
+                    height: (actual?.height ?? size.height).toDouble(),
+                    child: ads.AdWidget(ad: banner),
+                  ),
+                ),
                 dispose: banner.dispose,
               ),
             );

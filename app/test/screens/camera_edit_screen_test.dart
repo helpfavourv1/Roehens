@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roehens/core/contracts/discovery_contract.dart';
 import 'package:roehens/core/errors/app_error.dart';
 import 'package:roehens/core/errors/error_class.dart';
 import 'package:roehens/core/errors/result.dart';
@@ -205,5 +206,31 @@ void main() {
     await settle(tester, milliseconds: 300);
     expect(editable(tester, 3).controller.text, '80');
     expect(find.text('Transport'), findsNothing);
+  });
+
+  testWidgets('a camera found from the form fills that form', (
+    WidgetTester tester,
+  ) async {
+    final ScreenHarness h = await open(tester);
+    await tester.tap(find.text('Find cameras on my network'));
+    await settle(tester, milliseconds: 600);
+    h.discovery.controller.add(
+      const DiscoveryFound(
+        DiscoveryResult(
+          host: '10.0.0.8',
+          port: 80,
+          source: DiscoverySource.onvif,
+          name: 'Garage',
+        ),
+      ),
+    );
+    h.discovery.controller.add(const DiscoveryFinished());
+    await settle(tester, milliseconds: 300);
+    await tester.tap(find.text('Garage'));
+    await settle(tester, milliseconds: 600);
+
+    // Fields: stream address, name, host.
+    expect(editable(tester, 1).controller.text, 'Garage');
+    expect(editable(tester, 2).controller.text, '10.0.0.8');
   });
 }
