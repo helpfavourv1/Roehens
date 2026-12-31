@@ -471,6 +471,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsReplayIntro => 'Show the introduction again';
 
   @override
+  String get layoutHeatNote =>
+      'Playing this many streams can warm the phone and drain the battery.';
+
+  @override
   String get editOnvif => 'Use ONVIF';
 
   @override

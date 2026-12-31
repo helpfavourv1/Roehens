@@ -880,6 +880,12 @@ abstract class AppLocalizations {
   /// **'Show the introduction again'**
   String get settingsReplayIntro;
 
+  /// Note for layouts of nine or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing this many streams can warm the phone and drain the battery.'**
+  String get layoutHeatNote;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:
