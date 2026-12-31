@@ -23,7 +23,13 @@ void main() {
     await pumpApp(
       tester,
       // The sheet that shows it scrolls, so the test does too.
-      const SingleChildScrollView(child: LayoutSheetContent()),
+      Align(
+        alignment: AlignmentDirectional.topCenter,
+        child: SizedBox(
+          height: size.height,
+          child: const SingleChildScrollView(child: LayoutSheetContent()),
+        ),
+      ),
       providers: h.app,
       size: size,
     );
