@@ -107,10 +107,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               Center(
                 child: PageDots(
-                count: _pages,
-                current: page,
-                pageLabel: (int i) => l10n.onboardingPageOf(i + 1, _pages),
-              ),
+                  count: _pages,
+                  current: page,
+                  pageLabel: (int i) => l10n.onboardingPageOf(i + 1, _pages),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
