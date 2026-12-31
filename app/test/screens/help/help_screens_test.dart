@@ -215,9 +215,13 @@ void main() {
     await settle(tester, milliseconds: 500);
     expect(find.text('Step 1 of 6'), findsOneWidget);
 
-    await tester.tap(find.text('Next step'));
-    await settle(tester, milliseconds: 400);
-    expect(find.text('Step 2 of 6'), findsOneWidget);
+    // Nothing to test before the setup is done.
+    expect(find.text('Test this step'), findsNothing);
+    for (int i = 0; i < 4; i++) {
+      await tester.tap(find.text('Next step'));
+      await settle(tester, milliseconds: 400);
+    }
+    expect(find.text('Step 5 of 6'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Test this step'));
     await tester.tap(find.text('Test this step'));
@@ -227,7 +231,7 @@ void main() {
 
     await tester.tap(find.text('Choose another way'));
     await settle(tester, milliseconds: 400);
-    expect(find.text('Step 2 of 6'), findsNothing);
+    expect(find.text('Step 5 of 6'), findsNothing);
     await end(tester);
   });
 
@@ -248,6 +252,11 @@ void main() {
     await settle(tester, milliseconds: 500);
     await tester.tap(find.text('VPN'));
     await settle(tester, milliseconds: 500);
+    for (int i = 0; i < 4; i++) {
+      await tester.tap(find.text('Next step'));
+      await settle(tester, milliseconds: 400);
+    }
+    expect(find.text('Step 5 of 6'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Test this step'));
     await tester.tap(find.text('Test this step'));

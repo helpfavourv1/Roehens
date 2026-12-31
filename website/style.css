@@ -17,3 +17,9 @@ figure{margin:2rem 0;background:var(--panel);border:1px solid var(--line);border
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:.75rem 1rem;color:var(--soft);font-size:.875rem}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--soft)}
+.hero{position:relative}
+.hero img{animation:drift 24s ease-in-out infinite alternate;transform-origin:60% 45%}
+.hero img.paused{animation-play-state:paused}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.14)}}
+.hero button{position:absolute;right:.6rem;bottom:.6rem;min-height:44px;padding:0 1rem;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 .875rem system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}.hero button{display:none}}

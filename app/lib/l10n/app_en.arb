@@ -591,6 +591,10 @@
   "@layoutHeatNote": {
     "description": "Note for layouts of nine or more."
   },
+  "wizardOutside": "You set this up outside Roehens, in your router or in a VPN or relay service.",
+  "@wizardOutside": {
+    "description": "Said on every step of Away from home."
+  },
   "editOnvif": "Use ONVIF",
   "@editOnvif": {
     "description": "Label of the ONVIF switch."

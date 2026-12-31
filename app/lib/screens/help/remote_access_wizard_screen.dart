@@ -42,6 +42,16 @@ Future<void> openRemoteAccessWizard(BuildContext context, HelpActions actions) {
 /// step has "Test this step", which runs the connection tester for a saved
 /// camera and the address and port typed here, so the person can check each
 /// stage of the setup, on mobile data, as they go.
+/// Steps after which the phone should be able to reach the camera. A test
+/// anywhere earlier would prove nothing about the setup.
+const Set<String> _testableSteps = <String>{
+  'connect',
+  'use',
+  'add',
+  'test',
+  'limits',
+};
+
 class RemoteAccessWizardScreen extends StatefulWidget {
   const RemoteAccessWizardScreen({super.key, required this.actions});
 
@@ -229,6 +239,7 @@ class _RemoteAccessWizardScreenState extends State<RemoteAccessWizardScreen> {
         final int index = _step.value;
         final HelpStep step = article.steps[index];
         final bool last = index == article.steps.length - 1;
+        final bool testable = _testableSteps.contains(step.id);
         final HelpArticleScreen view = HelpArticleScreen(
           articleId: article.id,
           actions: widget.actions,
@@ -250,6 +261,13 @@ class _RemoteAccessWizardScreenState extends State<RemoteAccessWizardScreen> {
                 color: context.colors.textSecondary,
               ),
             ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l10n.wizardOutside,
+              style: context.type.footnote.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
             const SizedBox(height: AppSpacing.md),
             HelpStepCard(
               number: index + 1,
@@ -257,7 +275,8 @@ class _RemoteAccessWizardScreenState extends State<RemoteAccessWizardScreen> {
               text: strings.text(HelpCatalog.stepKey(article.id, step.id)),
               children: <Widget>[
                 ...view.stepParts(context, l10n, strings, article, step),
-                HelpTestButton(
+                if (testable)
+                  HelpTestButton(
                   label: l10n.wizardTestStep,
                   state: _test.value,
                   onPressed: () => unawaited(_runTest()),
@@ -268,8 +287,10 @@ class _RemoteAccessWizardScreenState extends State<RemoteAccessWizardScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.lg),
-            _target(context, l10n),
+            if (testable) ...<Widget>[
+              const SizedBox(height: AppSpacing.lg),
+              _target(context, l10n),
+            ],
             const SizedBox(height: AppSpacing.lg),
             Row(
               children: <Widget>[

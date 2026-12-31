@@ -302,3 +302,7 @@ Drag to reorder from a handle (buttons stay), "Show the introduction again" in S
 
 ## 30 Dec 2026: space, banner, heat note
 One or two cameras stack at full width on an upright phone (owner approved). The banner view takes the ad size inside a fixed-height slot. Note on layouts of 9+. Tests for find-from-form, grid shapes and drag scrolling.
+
+## 31 Dec 2026
+- Homepage picture and app sample use one CC0 photo (Wikimedia Commons, "Aigantighe Art Gallery - 08 - House and driveway"). Homepage motion is CSS with a pause button and makes no Worker request. Owner chose the photo.
+- Away from home: the test appears only on steps after which the camera should be reachable; every step says the setup is outside Roehens.
