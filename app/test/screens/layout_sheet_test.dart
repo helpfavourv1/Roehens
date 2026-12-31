@@ -114,7 +114,11 @@ void main() {
     );
     await gesture.moveBy(const Offset(0, 30));
     await tester.pump();
-    await gesture.moveTo(Offset(tester.getCenter(handle.first).dx, 690));
+    await tester.pump();
+    final double x = tester.getCenter(handle.first).dx;
+    expect(find.text('Cam 0'), findsNWidgets(2), reason: 'drag started');
+    expect(list.position.maxScrollExtent, greaterThan(0), reason: 'can scroll');
+    await gesture.moveTo(Offset(x, 690));
     for (int i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

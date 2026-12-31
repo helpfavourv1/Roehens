@@ -230,6 +230,8 @@ void main() {
               tiles: const <Widget>[
                 SizedBox.expand(key: Key('first')),
                 SizedBox.expand(key: Key('second')),
+                // A third tile keeps the two-column layout.
+                SizedBox.expand(key: Key('third')),
               ],
             ),
           ),
