@@ -886,6 +886,12 @@ abstract class AppLocalizations {
   /// **'Playing this many streams can warm the phone and drain the battery.'**
   String get layoutHeatNote;
 
+  /// Said on every step of Away from home.
+  ///
+  /// In en, this message translates to:
+  /// **'You set this up outside Roehens, in your router or in a VPN or relay service.'**
+  String get wizardOutside;
+
   /// Label of the ONVIF switch.
   ///
   /// In en, this message translates to:
