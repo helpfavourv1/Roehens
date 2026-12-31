@@ -277,14 +277,14 @@ class _RemoteAccessWizardScreenState extends State<RemoteAccessWizardScreen> {
                 ...view.stepParts(context, l10n, strings, article, step),
                 if (testable)
                   HelpTestButton(
-                  label: l10n.wizardTestStep,
-                  state: _test.value,
-                  onPressed: () => unawaited(_runTest()),
-                  passedText: l10n.wizardTestPassed,
-                  failedText: _failure.value == null
-                      ? l10n.wizardTestFailed
-                      : '${l10n.wizardTestFailed} ${_failure.value}',
-                ),
+                    label: l10n.wizardTestStep,
+                    state: _test.value,
+                    onPressed: () => unawaited(_runTest()),
+                    passedText: l10n.wizardTestPassed,
+                    failedText: _failure.value == null
+                        ? l10n.wizardTestFailed
+                        : '${l10n.wizardTestFailed} ${_failure.value}',
+                  ),
               ],
             ),
             if (testable) ...<Widget>[
