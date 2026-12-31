@@ -111,7 +111,8 @@ class LiveSessions extends ChangeNotifier {
   GridPlan get plan => _plan;
 
   /// True while tiles are held back because the system is short of memory.
-  bool get isUnderPressure => _pressure;
+  bool get isUnderPressure =>
+      _pressure && cameras.value.cameras.any((c) => isHeld(c.id));
 
   /// True when the grid chose not to play this camera.
   bool isHeld(String cameraId) =>

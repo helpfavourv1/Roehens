@@ -18,7 +18,7 @@ void main() {
 
     expect(find.text('Version'), findsOneWidget);
     expect(find.textContaining('while it is open on screen'), findsOneWidget);
-    await tester.tap(find.text('stmakarios@gmail.com'));
+    await tester.tap(find.text('Support'));
     await settle(tester, milliseconds: 300);
     expect(h.links.mails.single.to, 'stmakarios@gmail.com');
   });
@@ -30,7 +30,7 @@ void main() {
     h.links.canOpen = false;
     await pumpApp(tester, const AboutScreen(), providers: h.app);
     await settle(tester, milliseconds: 300);
-    await tester.tap(find.text('stmakarios@gmail.com'));
+    await tester.tap(find.text('Support'));
     await settle(tester, milliseconds: 400);
     expect(find.text('No mail app could be opened.'), findsOneWidget);
 

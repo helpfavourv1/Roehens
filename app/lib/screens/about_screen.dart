@@ -72,7 +72,6 @@ class AboutScreen extends StatelessWidget {
               ),
               AppListRow(
                 title: l10n.aboutSupport,
-                subtitle: AppConstants.supportEmail,
                 leading: AppIconName.mail,
                 onTap: () => unawaited(_mail(context, app, l10n)),
               ),

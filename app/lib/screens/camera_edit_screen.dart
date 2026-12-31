@@ -600,7 +600,7 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     );
     _show(
       values.copyWith(
-        name: values.name.trim().isEmpty ? name : values.name,
+        name: _isSampleName(values.name) ? name : values.name,
         username: '',
         password: '',
       ),
@@ -608,20 +608,37 @@ class _CameraEditScreenState extends State<CameraEditScreen> {
     _clearTest();
   }
 
+  /// Empty, or a name a sample filled in.
+  bool _isSampleName(String name) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return name.trim().isEmpty ||
+        name == l10n.editSampleStream ||
+        name == l10n.editSampleSnapshot;
+  }
+
   Widget _samples(AppLocalizations l10n) {
-    return AppSection(
-      title: l10n.editSampleTitle,
-      footer: l10n.editSampleHelp,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        for (final (String title, String url) in <(String, String)>[
-          (l10n.editSampleStream, AppConstants.sampleStreamUrl),
-          (l10n.editSampleSnapshot, AppConstants.sampleSnapshotUrl),
-        ])
-          AppListRow(
-            title: title,
-            showChevron: false,
-            onTap: () => _useSample(url, title),
+        AppSectionTitle(l10n.editSampleTitle),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: <Widget>[
+            for (final (String title, String url) in <(String, String)>[
+              (l10n.editSampleStream, AppConstants.sampleStreamUrl),
+              (l10n.editSampleSnapshot, AppConstants.sampleSnapshotUrl),
+            ])
+              AppChip(label: title, onTap: () => _useSample(url, title)),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l10n.editSampleHelp,
+          style: context.type.footnote.copyWith(
+            color: context.colors.textTertiary,
           ),
+        ),
       ],
     );
   }

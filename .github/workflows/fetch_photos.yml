@@ -1,0 +1,23 @@
+name: fetch_photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find public-domain photos
+        run: |
+          pip install -q pillow
+          mkdir -p photos
+          python3 tool/fetch_photos.py > ci.log 2>&1
+      - name: Publish the sheet
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+          SCREENSHOT_DIR: photos
+        run: sh tool/ci_publish_log.sh ci.log fetch_photos
