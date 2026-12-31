@@ -2,7 +2,7 @@
 // Every other path is served from website/ before this code runs.
 import frames from './frames.js';
 
-const FPS = 4;
+const FPS = 2;
 // The stream ends after a minute to stay inside the free plan's CPU limit;
 // the app reconnects by itself.
 const MAX_FRAMES = FPS * 60;

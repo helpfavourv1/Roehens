@@ -60,12 +60,20 @@ jobs:
         working-directory: app
         run: flutter pub get 2>&1 | tail -3 | tee -a "$LOG"
 
+      - name: Restore the test signing key
+        env:
+          TEST_KEYSTORE_BASE64: ${{ secrets.TEST_KEYSTORE_BASE64 }}
+        run: |
+          echo "$TEST_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/test.p12"
+          echo "TEST_KEYSTORE_PATH=$RUNNER_TEMP/test.p12" >> "$GITHUB_ENV"
+
       - name: Build APK
         working-directory: app
         env:
           SPIKE_RTSP_URL: ${{ secrets.SPIKE_RTSP_URL }}
           SPIKE_MJPEG_URL: ${{ secrets.SPIKE_MJPEG_URL }}
           SPIKE_EXTRA_URLS: ${{ secrets.SPIKE_EXTRA_URLS }}
+          TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
         run: |
           echo "== build ${{ inputs.entrypoint }} (${{ inputs.abi }})" | tee -a "$LOG"
           flutter build apk --${{ inputs.mode }} \
@@ -75,6 +83,8 @@ jobs:
             --dart-define=SPIKE_MJPEG_URL="$SPIKE_MJPEG_URL" \
             --dart-define=SPIKE_EXTRA_URLS="$SPIKE_EXTRA_URLS" 2>&1 | tail -60 | tee -a "$LOG"
           ls -la build/app/outputs/flutter-apk/ | tee -a "$LOG"
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs \
+            build/app/outputs/flutter-apk/app-${{ inputs.mode }}.apk | grep SHA-256 | tee -a "$LOG"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

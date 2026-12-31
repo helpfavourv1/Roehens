@@ -306,3 +306,6 @@ One or two cameras stack at full width on an upright phone (owner approved). The
 ## 31 Dec 2026
 - Homepage picture and app sample use one CC0 photo (Wikimedia Commons, "Aigantighe Art Gallery - 08 - House and driveway"). Homepage motion is CSS with a pause button and makes no Worker request. Owner chose the photo.
 - Away from home: the test appears only on steps after which the camera should be reachable; every step says the setup is outside Roehens.
+
+## 31 Dec 2026: test signing, sample rate
+android_debug signs with a dedicated test key (secrets TEST_KEYSTORE_*; the upload key is not used), so later test APKs install over each other. Sample stream is 2 fps.

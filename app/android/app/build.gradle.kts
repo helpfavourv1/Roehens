@@ -29,6 +29,23 @@ android {
         versionName = flutter.versionName
     }
 
+    // Test builds from CI share one key, so a new APK installs over the old one
+    // and keeps the saved cameras. Without it the machine's debug key is used.
+    val testKeystore: String? = System.getenv("TEST_KEYSTORE_PATH")
+    if (testKeystore != null) {
+        signingConfigs {
+            create("testBuilds") {
+                storeFile = file(testKeystore)
+                storePassword = System.getenv("TEST_KEYSTORE_PASSWORD")
+                keyAlias = "roehenstest"
+                keyPassword = System.getenv("TEST_KEYSTORE_PASSWORD")
+            }
+        }
+        buildTypes.configureEach {
+            signingConfig = signingConfigs.getByName("testBuilds")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
